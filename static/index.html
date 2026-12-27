@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--COPYTWIN_CSRF_META-->
+  <title>CopyTwin — <!--COPYTWIN_REPO_TITLE--> Refactoring Report</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-muted: #f0f1ee;
+      --ink: #1b1f24;
+      --muted: #5b6470;
+      --border: #dfe2e6;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .api-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .api-bar.visible { display: flex; }
+
+    input, select, button {
+      font-family: var(--sans);
+      font-size: 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    input[type="text"] { width: 220px; }
+
+    button {
+      cursor: pointer;
+      font-weight: 550;
+      transition: background 0.12s ease;
+    }
+
+    button.primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    button.primary:hover { background: #30363d; }
+
+    button.approve {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.approve:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+    }
+
+    .status-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .status-banner.visible { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fafaf8;
+    }
+
+    .card-title {
+      font-weight: 620;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .card-body { padding: 16px 18px; }
+
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .badge.ok { background: var(--accent-soft); color: var(--accent); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+      background: #fafaf8;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    ul.clean {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    ul.clean li { margin-bottom: 4px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>CopyTwin</h1>
+      <span id="repo-subtitle">Offline Zero-Trust Refactoring Copilot</span>
+    </div>
+    <div id="api-bar" class="api-bar">
+      <input id="repo-input" type="text" value="./sample_repo" aria-label="Repository path">
+      <select id="mode-select" aria-label="LLM mode">
+        <option value="mock">mock (offline)</option>
+        <option value="auto">auto</option>
+        <option value="live">live</option>
+      </select>
+      <button id="scan-btn" class="primary" type="button">Run Scan</button>
+      <button id="approve-btn" class="approve" type="button" disabled>Approve Drafts</button>
+      <button id="verify-btn" type="button">Verify Audit</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-banner" class="status-banner" role="status"></div>
+    <div id="app-root"></div>
+    <footer>Draft-only output. Target repository source files are never modified automatically.</footer>
+  </main>
+
+  <!--COPYTWIN_EMBEDDED_DATA-->
+
+  <script>
+    (function () {
+      "use strict";
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            node.setAttribute(k, attrs[k]);
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function setBanner(msg) {
+        var banner = document.getElementById("status-banner");
+        banner.textContent = msg;
+        banner.classList.add("visible");
+      }
+
+      function badge(text, tone) {
+        return el("span", { "class": "badge" + (tone ? " " + tone : "") }, text);
+      }
+
+      function riskTone(level) {
+        if (level === "HIGH") return "danger";
+        if (level === "MEDIUM") return "warn";
+        return "ok";
+      }
+
+      function renderTable(headers, rows) {
+        if (!rows || rows.length === 0) {
+          return el("p", { "class": "empty" }, "None recorded.");
+        }
+        var table = el("table");
+        var thead = el("thead");
+        var trHead = el("tr");
+        headers.forEach(function (h) {
+          trHead.appendChild(el("th", null, h));
+        });
+        thead.appendChild(trHead);
+        table.appendChild(thead);
+
+        var tbody = el("tbody");
+        rows.forEach(function (row) {
+          var tr = el("tr");
+          row.forEach(function (cell) {
+            var td = el("td");
+            if (cell instanceof Node) {
+              td.appendChild(cell);
+            } else {
+              td.textContent = cell === undefined || cell === null ? "" : String(cell);
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        return table;
+      }
+
+      function renderReport(data) {
+        var root = document.getElementById("app-root");
+        clearNode(root);
+
+        var subtitle = document.getElementById("repo-subtitle");
+        subtitle.textContent = data.repo_name + "  |  mode: " + data.mode + "  |  circuit: " + data.circuit_state;
+
+        // KPI grid
+        var grid = el("div", { "class": "kpi-grid" });
+        var auditOk = data.audit_chain && data.audit_chain.valid;
+        var kpis = [
+          ["Twin Clusters", data.twin_clusters_count, data.high_risk_count + " high risk"],
+          ["Blast Radius", data.blast_radius_total, "static caller site(s)"],
+          ["Secrets Masked", data.secrets_masked_count, "masked before LLM/export"],
+          ["Injection Alerts", data.injections_count, "contained untrusted"],
+          ["Dead Code Items", (data.dead_code || []).length, (data.dynamic_caveats || []).length + " dynamic caveat(s)"],
+          ["DocTruth Hits", (data.doc_refs || []).length, "README / docstrings"],
+          ["Audit Chain", auditOk ? "INTACT" : "CHECK", (data.audit_chain ? data.audit_chain.entries : 0) + " entries"]
+        ];
+        kpis.forEach(function (item) {
+          var box = el("div", { "class": "kpi" });
+          box.appendChild(el("div", { "class": "kpi-label" }, item[0]));
+          box.appendChild(el("div", { "class": "kpi-value" }, item[1]));
+          box.appendChild(el("div", { "class": "kpi-sub" }, item[2]));
+          grid.appendChild(box);
+        });
+        root.appendChild(grid);
+
+        // Twin cluster cards
+        (data.clusters || []).forEach(function (entry) {
+          var c = entry.cluster;
+          var triage = entry.triage;
+          var impact = entry.impact;
+          var draft = entry.draft;
+          var ver = entry.verification;
+
+          var card = el("section", { "class": "card" });
+          var head = el("div", { "class": "card-head" });
+          head.appendChild(
+            el("h2", { "class": "card-title" }, c.cluster_id + "  —  " + (c.clone_types || []).join("/") + " (sim " + Number(c.min_similarity).toFixed(2) + ")")
+          );
+          var bwrap = el("div", { "class": "badges" });
+          bwrap.appendChild(badge("Risk: " + triage.risk_level, riskTone(triage.risk_level)));
+          bwrap.appendChild(badge("Blast: " + impact.blast_radius_level + " (" + impact.blast_radius_count + ")", riskTone(impact.blast_radius_level)));
+          bwrap.appendChild(badge(ver.status, ver.passed ? "ok" : "danger"));
+          head.appendChild(bwrap);
+          card.appendChild(head);
+
+          var body = el("div", { "class": "card-body" });
+          body.appendChild(el("p", null, triage.behavioral_summary));
+
+          var tabBar = el("div", { "class": "tabs" });
+          var panel = el("div");
+
+          var panels = {
+            "Overview & Diffs": function () {
+              var wrap = el("div");
+              wrap.appendChild(el("div", { "class": "section-label" }, "Duplicate Members"));
+              wrap.appendChild(
+                renderTable(
+                  ["Function", "File", "Lines", "Args"],
+                  (c.members || []).map(function (m) {
+                    return [m.name, m.file_path, m.lineno + "-" + m.end_lineno, (m.args || []).join(", ")];
+                  })
+                )
+              );
+              wrap.appendChild(el("div", { "class": "section-label" }, "Behavioral Divergences"));
+              var ul = el("ul", { "class": "clean" });
+              (triage.differences || []).forEach(function (d) {
+                ul.appendChild(el("li", null, d));
+              });
+              if (!(triage.differences || []).length) {
+                ul.appendChild(el("li", null, "No behavioral divergences detected."));
+              }
+              wrap.appendChild(ul);
+              wrap.appendChild(el("div", { "class": "section-label" }, "Recommendation"));
+              wrap.appendChild(el("p", null, triage.recommendation));
+              if (c.diffs && c.diffs[0] && c.diffs[0].unified_diff) {
+                wrap.appendChild(el("div", { "class": "section-label" }, "Masked AST/Line Diff"));
+                wrap.appendChild(el("pre", null, c.diffs[0].unified_diff));
+              }
+              return wrap;
+            },
+            "Callers (BlastCheck)": function () {
+              return renderTable(
+                ["Target", "Caller File", "Line", "Resolved Module", "Expression"],
+                (impact.callers || []).map(function (r) {
+                  return [r.target_func, r.caller_file, r.caller_line, r.resolved_module, r.call_expr];
+                })
+              );
+            },
+            "Helper Draft": function () {
+              var w = el("div");
+              w.appendChild(el("p", null, "Proposed canonical helper: " + draft.helper_name));
+              w.appendChild(el("pre", null, draft.helper_code));
+              return w;
+            },
+            "EdgeHunt Tests (.py.txt)": function () {
+              return el("pre", null, draft.test_code);
+            },
+            "DocTruth Updates": function () {
+              var ul = el("ul", { "class": "clean" });
+              (draft.doc_updates || []).forEach(function (u) {
+                ul.appendChild(el("li", null, u));
+              });
+              return ul;
+            }
+          };
+
+          var tabNames = Object.keys(panels);
+          tabNames.forEach(function (name, idx) {
+            var btn = el("button", { "class": "tab-btn" + (idx === 0 ? " active" : ""), "type": "button" }, name);
+            btn.addEventListener("click", function () {
+              Array.prototype.forEach.call(tabBar.children, function (ch) {
+                ch.classList.remove("active");
+              });
+              btn.classList.add("active");
+              clearNode(panel);
+              panel.appendChild(panels[name]());
+            });
+            tabBar.appendChild(btn);
+          });
+
+          panel.appendChild(panels[tabNames[0]]());
+          body.appendChild(tabBar);
+          body.appendChild(panel);
+          card.appendChild(body);
+          root.appendChild(card);
+        });
+
+        // DeadCodeMap & Dynamic Caveats
+        var deadCard = el("section", { "class": "card" });
+        deadCard.appendChild(el("div", { "class": "card-head" })).appendChild(el("h2", { "class": "card-title" }, "DeadCodeMap & Dynamic-Call Caveats"));
+        var deadBody = el("div", { "class": "card-body" });
+        deadBody.appendChild(
+          renderTable(
+            ["Symbol", "Kind", "File", "Line", "Status", "Detail"],
+            (data.dead_code || []).map(function (d) {
+              return [
+                d.symbol,
+                d.kind,
+                d.file_path,
+                d.lineno,
+                badge(d.needs_manual_check ? "needs manual check" : "static", d.needs_manual_check ? "warn" : "ok"),
+                d.reason
+              ];
+            })
+          )
+        );
+        if ((data.dynamic_caveats || []).length) {
+          deadBody.appendChild(el("div", { "class": "section-label" }, "Dynamic Lookup Sites"));
+          var cul = el("ul", { "class": "clean" });
+          data.dynamic_caveats.forEach(function (cv) { cul.appendChild(el("li", null, cv)); });
+          deadBody.appendChild(cul);
+        }
+        deadCard.appendChild(deadBody);
+        root.appendChild(deadCard);
+
+        // Security & DocTruth card
+        var secCard = el("section", { "class": "card" });
+        secCard.appendChild(el("div", { "class": "card-head" })).appendChild(el("h2", { "class": "card-title" }, "Security Guardrails & DocTruth References"));
+        var secBody = el("div", { "class": "card-body" });
+
+        secBody.appendChild(el("div", { "class": "section-label" }, "Secrets Masked Locally (Secret Guard)"));
+        secBody.appendChild(
+          renderTable(
+            ["Placeholder", "Type", "File", "Line"],
+            (data.secrets_masked || []).map(function (s) {
+              return [s.placeholder, s.kind, s.file_path, s.line];
+            })
+          )
+        );
+
+        secBody.appendChild(el("div", { "class": "section-label" }, "Prompt-Injection Alerts Contained"));
+        secBody.appendChild(
+          renderTable(
+            ["Pattern", "File", "Line", "Excerpt"],
+            (data.injections || []).map(function (i) {
+              return [i.pattern_name, i.file_path, i.line, i.excerpt];
+            })
+          )
+        );
+
+        secBody.appendChild(el("div", { "class": "section-label" }, "DocTruth References"));
+        secBody.appendChild(
+          renderTable(
+            ["Symbol", "Source", "File", "Line", "Context"],
+            (data.doc_refs || []).map(function (r) {
+              return [r.symbol, r.source_kind, r.file_path, r.line, r.context];
+            })
+          )
+        );
+
+        secCard.appendChild(secBody);
+        root.appendChild(secCard);
+
+        // Deterministic summary card
+        if (data.summary_card) {
+          var sumCard = el("section", { "class": "card" });
+          sumCard.appendChild(el("div", { "class": "card-head" })).appendChild(el("h2", { "class": "card-title" }, "Deterministic Approval Summary Card"));
+          var sumBody = el("div", { "class": "card-body" });
+          sumBody.appendChild(el("pre", null, data.summary_card));
+          sumCard.appendChild(sumBody);
+          root.appendChild(sumCard);
+        }
+      }
+
+      // Mode 1: Standalone offline exported HTML report
+      var embedded = document.getElementById("copytwin-data");
+      if (embedded && embedded.textContent.trim()) {
+        try {
+          var parsed = JSON.parse(embedded.textContent);
+          renderReport(parsed);
+        } catch (err) {
+          setBanner("Failed to parse embedded report payload.");
+        }
+      }
+
+      // Mode 2: Interactive local FastAPI mode
+      var csrfMeta = document.querySelector('meta[name="copytwin-token"]');
+      if (csrfMeta) {
+        var csrfToken = csrfMeta.getAttribute("content");
+        var currentRunId = null;
+        document.getElementById("api-bar").classList.add("visible");
+
+        document.getElementById("scan-btn").addEventListener("click", function () {
+          var repoPath = document.getElementById("repo-input").value.trim();
+          var mode = document.getElementById("mode-select").value;
+          setBanner("Running zero-trust scan...");
+          fetch("/api/scan", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CopyTwin-Token": csrfToken
+            },
+            body: JSON.stringify({ repo_path: repoPath, mode: mode })
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (!res.ok) {
+                setBanner("Scan rejected: " + (res.d.detail || "unknown error"));
+                return;
+              }
+              currentRunId = res.d.run_id;
+              document.getElementById("approve-btn").disabled = false;
+              renderReport(res.d.report);
+              setBanner("Scan complete (run " + currentRunId + "). Review card and click Approve Drafts to write under suggestions/.");
+            })
+            .catch(function (err) { setBanner("Network error: " + err.message); });
+        });
+
+        document.getElementById("approve-btn").addEventListener("click", function () {
+          if (!currentRunId) return;
+          fetch("/api/approve", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CopyTwin-Token": csrfToken
+            },
+            body: JSON.stringify({ run_id: currentRunId })
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (!res.ok) {
+                setBanner("Approve failed: " + (res.d.detail || "unknown error"));
+                return;
+              }
+              document.getElementById("approve-btn").disabled = true;
+              setBanner("Drafts written to " + res.d.suggestions_dir + "/: " + (res.d.written || []).join(", "));
+            })
+            .catch(function (err) { setBanner("Network error: " + err.message); });
+        });
+
+        document.getElementById("verify-btn").addEventListener("click", function () {
+          var repoPath = document.getElementById("repo-input").value.trim();
+          fetch("/api/audit/verify?repo_path=" + encodeURIComponent(repoPath))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d.valid) {
+                setBanner("Audit hash chain verified: " + d.entries + " entries intact.");
+              } else {
+                setBanner("Audit hash chain INVALID: " + d.error);
+              }
+            })
+            .catch(function (err) { setBanner("Verify error: " + err.message); });
+        });
+
+        if (!embedded) {
+          setBanner("Connected to local CopyTwin API (127.0.0.1). Enter a jailed repo path and click Run Scan.");
+        }
+      } else if (!embedded) {
+        setBanner("No embedded report payload found. Open suggestions/copytwin_report.html or serve via api.py.");
+      }
+    })();
+  </script>
+</body>
+</html>
