@@ -10,10 +10,13 @@ Run:
 from __future__ import annotations
 
 import hmac
+import os
+import io
 from pathlib import Path
 import secrets
 import sys
 from typing import Any
+import zipfile
 
 from config import Config, resolve_allowed_root
 from orchestrator import CopyTwinOrchestrator, PendingRun
@@ -24,7 +27,7 @@ from security.ingress import IngressError, jail_path
 try:
     from fastapi import FastAPI, HTTPException, Request, Response
     from fastapi.middleware.cors import CORSMiddleware
-    from fastapi.responses import HTMLResponse, JSONResponse
+    from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
     from pydantic import BaseModel, Field
 except ImportError as exc:  # pragma: no cover - optional dependency
     raise SystemExit(
@@ -35,6 +38,7 @@ except ImportError as exc:  # pragma: no cover - optional dependency
 
 
 _CFG = Config.from_env(mode="auto")
+_CSRF_TOKEN = os.environ.get("COPYTWIN_ACCESS_TOKEN", "").strip() or secrets.token_urlsafe(32)
 _ALLOWED_ROOT = resolve_allowed_root(_CFG, Path.cwd())
 _CSRF_TOKEN = secrets.token_urlsafe(32)
 _PENDING_RUNS: dict[str, PendingRun] = {}
@@ -170,6 +174,93 @@ def audit_verify(repo_path: str = "./sample_repo") -> dict[str, Any]:
     audit_path = target / _CFG.audit_filename
     valid, count, err = verify_chain(audit_path)
     return {"valid": valid, "entries": count, "error": err}
+
+_DEMO_REPOS = frozenset({"sample_repo", "sample_repo_extended", "sample_repo_security"})
+
+
+def _resolve_demo_repo(repo_name: str) -> Path:
+    if repo_name not in _DEMO_REPOS:
+        raise HTTPException(status_code=400, detail="Invalid demo repo")
+    try:
+        target = jail_path(_ALLOWED_ROOT, repo_name)
+    except IngressError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    if not target.is_dir():
+        raise HTTPException(status_code=404, detail="Repository directory not found")
+    return target
+
+
+@app.get("/api/outputs/{repo_name}/report", response_class=HTMLResponse)
+def view_report(repo_name: str) -> HTMLResponse:
+    """Open copytwin_report.html directly in the browser."""
+    target = _resolve_demo_repo(repo_name)
+    target_resolved = target.resolve()
+    suggestions_raw = target / _CFG.suggestions_dirname
+    suggestions_dir = suggestions_raw.resolve()
+    report_path = suggestions_dir / "copytwin_report.html"
+    if (
+        suggestions_raw.is_symlink()
+        or not suggestions_dir.is_relative_to(target_resolved)
+        or report_path.is_symlink()
+        or not report_path.is_file()
+        or not report_path.resolve().is_relative_to(suggestions_dir)
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="Report not generated yet. Run Scan and click Approve first.",
+        )
+    return HTMLResponse(content=report_path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/outputs/{repo_name}/download")
+def download_outputs_zip(repo_name: str) -> StreamingResponse:
+    """Bundle all generated suggestions/ files and audit.jsonl into an in-memory ZIP."""
+    target = _resolve_demo_repo(repo_name)
+    target_resolved = target.resolve()
+    found_files: list[tuple[str, Path]] = []
+
+    suggestions_raw = target / _CFG.suggestions_dirname
+    suggestions_dir = suggestions_raw.resolve()
+    if (
+        not suggestions_raw.is_symlink()
+        and suggestions_dir.is_dir()
+        and suggestions_dir.is_relative_to(target_resolved)
+    ):
+        for path in sorted(suggestions_dir.iterdir()):
+            if (
+                path.is_file()
+                and not path.is_symlink()
+                and path.resolve().is_relative_to(suggestions_dir)
+            ):
+                found_files.append((f"{_CFG.suggestions_dirname}/{path.name}", path))
+
+    audit_path = target / _CFG.audit_filename
+    if (
+        audit_path.is_file()
+        and not audit_path.is_symlink()
+        and audit_path.resolve().is_relative_to(target_resolved)
+    ):
+        found_files.append((_CFG.audit_filename, audit_path))
+
+    if not found_files:
+        raise HTTPException(
+            status_code=404,
+            detail="No generated files found. Run Scan and click Approve first.",
+        )
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for arcname, full_path in found_files:
+            zf.writestr(arcname, full_path.read_bytes())
+    buffer.seek(0)
+
+    return StreamingResponse(
+        buffer,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{repo_name}_copytwin_outputs.zip"'
+        },
+    )
 
 
 if __name__ == "__main__":  # pragma: no cover
