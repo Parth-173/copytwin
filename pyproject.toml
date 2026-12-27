@@ -8,3 +8,7 @@ dependencies = [
 
 [tool.fastapi]
 entrypoint = "api:app"
+
+[tool.setuptools]
+py-modules = ["api", "config", "main", "orchestrator", "schemas", "storage"]
+packages = ["agents", "llm", "security", "tools"]
