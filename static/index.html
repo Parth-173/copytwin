@@ -37,8 +37,8 @@
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
       --radius: 10px;
       --radius-sm: 6px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     [data-theme="dark"] {
@@ -85,14 +85,6 @@
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
     }
 
     :focus-visible {
@@ -102,10 +94,6 @@
 
     .mono {
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tnum {
       font-variant-numeric: tabular-nums;
     }
 
@@ -130,14 +118,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
@@ -165,7 +153,6 @@
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.015em;
-      color: var(--text);
     }
 
     .brand-sub {
@@ -175,7 +162,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 440px;
+      max-width: 460px;
     }
 
     .header-controls {
@@ -197,9 +184,14 @@
       font-family: var(--font-sans);
     }
 
-    .control-input.mono-input {
+    .control-input.mono-input,
+    .control-select.mono-input {
       font-family: var(--font-mono);
       font-size: 12px;
+    }
+
+    .custom-repo-input {
+      width: 190px;
     }
 
     .btn {
@@ -218,7 +210,7 @@
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
@@ -227,7 +219,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
@@ -275,7 +267,21 @@
       padding: 0;
     }
 
-    /* Pills & Badges */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    /* Pills */
     .pill {
       display: inline-flex;
       align-items: center;
@@ -284,38 +290,18 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.01em;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--muted-strong);
       white-space: nowrap;
     }
 
-    .pill-success {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success);
-    }
+    .pill-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .pill-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning); }
+    .pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .pill-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
 
-    .pill-warning {
-      background: var(--warning-bg);
-      border-color: var(--warning-border);
-      color: var(--warning);
-    }
-
-    .pill-danger {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
-
-    .pill-accent {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    /* Primary Tabs Bar */
+    /* Primary Nav Tabs */
     .primary-nav {
       max-width: 1380px;
       margin: 0 auto;
@@ -327,7 +313,6 @@
     }
 
     .primary-tab {
-      position: relative;
       background: transparent;
       border: none;
       padding: 10px 14px;
@@ -340,12 +325,9 @@
       gap: 7px;
       white-space: nowrap;
       border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .primary-tab:hover {
-      color: var(--text);
-    }
+    .primary-tab:hover { color: var(--text); }
 
     .primary-tab[aria-selected="true"] {
       color: var(--accent);
@@ -369,15 +351,14 @@
       border-color: var(--accent-border);
     }
 
-    /* Main Container */
+    /* Main Content */
     .main-wrap {
       max-width: 1380px;
       margin: 0 auto;
       padding: 18px 20px 48px;
     }
 
-    /* Status Banner */
-    .status-banner {
+    .banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -388,24 +369,19 @@
       background: var(--surface);
       margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
+      font-size: 13px;
     }
 
-    .status-banner-left {
+    .banner-success { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+    .banner-warning { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
+    .banner-danger { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+
+    .banner-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
-      font-size: 13px;
-      color: var(--muted-strong);
       flex-wrap: wrap;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--success);
-      flex-shrink: 0;
     }
 
     /* Cards */
@@ -417,9 +393,7 @@
       overflow: hidden;
     }
 
-    .card-pad {
-      padding: 16px 18px;
-    }
+    .card-pad { padding: 16px 18px; }
 
     .card-header {
       padding: 13px 18px;
@@ -431,20 +405,23 @@
       flex-wrap: wrap;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+    .card-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-    .card-subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
+    .section-gap { margin-bottom: 16px; }
+
+    .section-label {
+      margin: 16px 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    /* KPI Bento Grid */
+    .section-label:first-child { margin-top: 0; }
+
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -452,17 +429,8 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 1200px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 720px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .kpi-card {
       text-align: left;
@@ -475,50 +443,18 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
     }
 
-    .kpi-card:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
+    .kpi-card:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .kpi-value { font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .kpi-value.val-success { color: var(--success); }
+    .kpi-value.val-danger { color: var(--danger); }
+    .kpi-value.val-warning { color: var(--warning); }
+    .kpi-value.val-muted { color: var(--muted); }
+    .kpi-meta { font-size: 12px; color: var(--muted); }
 
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .kpi-value {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-    }
-
-    .kpi-value.val-success {
-      color: var(--success);
-    }
-
-    .kpi-value.val-danger {
-      color: var(--danger);
-    }
-
-    .kpi-value.val-warning {
-      color: var(--warning);
-    }
-
-    .kpi-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Two-column Executive Row */
+    /* Grids */
     .two-col {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -526,13 +462,84 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 960px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+    .master-detail {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
     }
 
-    /* Progress / Segmented Bars */
+    @media (max-width: 900px) { .master-detail { grid-template-columns: 1fr; } }
+
+    .sidebar-panel { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .selectable-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .selectable-item:hover { background: var(--surface-alt); }
+    .selectable-item.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Sub-tabs & filters */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-strong);
+      cursor: pointer;
+    }
+
+    .sub-tab:hover { color: var(--text); background: var(--surface); }
+
+    .sub-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--border-strong);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Bars */
     .progress-track {
       height: 8px;
       background: var(--surface-alt);
@@ -541,12 +548,7 @@
       border: 1px solid var(--border);
     }
 
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
     .segmented-bar {
       display: flex;
@@ -562,27 +564,11 @@
     .seg-t2 { background: var(--success); }
     .seg-t3 { background: var(--warning); }
 
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      font-size: 12px;
-      color: var(--muted-strong);
-    }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 12px; color: var(--muted-strong); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-    }
-
-    /* Workflow Steps Bar */
+    /* Workflow steps */
     .workflow-bar {
       display: flex;
       align-items: center;
@@ -592,29 +578,16 @@
       padding: 14px 18px;
     }
 
-    .workflow-steps {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .wf-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted-strong);
-    }
+    .workflow-steps { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .wf-step { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted-strong); }
 
     .wf-num {
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
@@ -622,131 +595,10 @@
       justify-content: center;
     }
 
-    .wf-num.pending {
-      background: var(--surface-alt);
-      border-color: var(--border-strong);
-      color: var(--muted);
-    }
-
-    .wf-arrow {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Master-Detail Layout */
-    .master-detail {
-      display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .master-detail {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sidebar-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px;
-    }
-
-    .cluster-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .cluster-item {
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .cluster-item:hover {
-      background: var(--surface-alt);
-    }
-
-    .cluster-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Nested Pill Sub-Tabs */
-    .sub-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px 18px;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sub-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted-strong);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .sub-tab:hover {
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .sub-tab[aria-selected="true"] {
-      background: var(--surface);
-      color: var(--accent);
-      border-color: var(--border-strong);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Filter Pills */
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--muted-strong);
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .filter-pill:hover {
-      background: var(--surface-alt);
-    }
-
-    .filter-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-      font-weight: 600;
+    .wf-num.done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
     }
 
     /* Tables */
@@ -757,11 +609,7 @@
       border-radius: var(--radius-sm);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
 
     thead th {
       text-align: left;
@@ -781,60 +629,19 @@
       border-bottom: 1px solid var(--border);
       vertical-align: top;
       color: var(--text);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr.clickable-row {
-      cursor: pointer;
-    }
-
-    tbody tr.clickable-row:hover td {
-      background: var(--surface-alt);
-    }
-
-    /* Divergences List */
-    .div-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .div-item {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .div-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .div-text {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text);
       word-break: break-word;
     }
 
-    /* Code & Diff Viewers */
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Code & Diff */
     .code-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-bottom: none;
@@ -850,9 +657,7 @@
       overflow-y: auto;
     }
 
-    .code-box.standalone {
-      border-radius: var(--radius-sm);
-    }
+    .code-box.standalone { border-radius: var(--radius-sm); }
 
     .code-line {
       display: flex;
@@ -862,20 +667,14 @@
       min-width: max-content;
     }
 
-    .code-box.wrap-lines .code-line {
-      min-width: 0;
-    }
-
-    .code-box.wrap-lines .line-content {
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .code-box.wrap-lines .code-line { min-width: 0; }
+    .code-box.wrap-lines .line-content { white-space: pre-wrap; word-break: break-word; }
 
     .line-num {
-      width: 48px;
+      width: 46px;
       flex-shrink: 0;
       text-align: right;
-      padding: 0 10px 0 8px;
+      padding: 0 10px 0 6px;
       color: var(--muted);
       background: var(--surface-alt);
       border-right: 1px solid var(--border);
@@ -883,164 +682,66 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .line-content {
-      padding: 0 14px;
-      white-space: pre;
-      flex: 1;
-    }
+    .line-content { padding: 0 14px; white-space: pre; flex: 1; }
+    .code-line.diff-add { background: var(--diff-add-bg); color: var(--diff-add-text); }
+    .code-line.diff-del { background: var(--diff-del-bg); color: var(--diff-del-text); }
+    .code-line.diff-hunk { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .code-line.match-line { background: var(--warning-bg); }
 
-    .code-line.diff-add {
-      background: var(--diff-add-bg);
-      color: var(--diff-add-text);
-    }
-
-    .code-line.diff-del {
-      background: var(--diff-del-bg);
-      color: var(--diff-del-text);
-    }
-
-    .code-line.diff-hunk {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .code-line.match-line {
-      background: var(--warning-bg);
-    }
-
-    .sbs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 820px) {
-      .sbs-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* File Explorer */
-    .file-item {
-      width: 100%;
-      text-align: left;
+    .detail-box {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .file-item:hover {
       background: var(--surface-alt);
-    }
-
-    .file-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .file-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 8px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Guardrails 4-col Grid */
-    .guard-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 960px) {
-      .guard-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      .guard-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .section-gap {
-      margin-bottom: 16px;
-    }
-
-    .section-label {
-      margin: 16px 0 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .section-label:first-child {
-      margin-top: 0;
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .checklist-item input {
-      margin-top: 2px;
-      accent-color: var(--accent);
-    }
-
-    .doc-card {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .audit-detail-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
       font-family: var(--font-mono);
       font-size: 12px;
       white-space: pre-wrap;
       word-break: break-word;
-      color: var(--text);
+      margin: 0;
     }
 
-    .chip-row {
+    .item-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 5px;
     }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+    }
+
+    .empty-state-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .kv-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+    }
+
+    .kv-key { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kv-val { font-size: 13px; font-weight: 600; font-family: var(--font-mono); margin-top: 2px; word-break: break-all; }
 
     /* Toast Stack */
     .toast-region {
@@ -1062,23 +763,18 @@
       color: var(--text);
       font-size: 13px;
       box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .toast.success { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
     .toast.warning { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
     .toast.danger { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
 
-    .empty-state {
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
+    details > summary {
+      cursor: pointer;
+      font-weight: 600;
       font-size: 13px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface-alt);
+      color: var(--text);
+      list-style: none;
     }
   </style>
 </head>
@@ -1095,9 +791,9 @@
         <div>
           <div class="brand-title-row">
             <span class="brand-name">CopyTwin</span>
-            <span id="runtime-badge" class="pill pill-accent">Preview Data</span>
+            <span id="runtime-badge" class="pill">Checking…</span>
           </div>
-          <div id="brand-subtitle" class="brand-sub">sample_repo · mode: mock · circuit: CLOSED</div>
+          <div id="brand-subtitle" class="brand-sub">Idle — select repository and mode, then click Run Scan</div>
         </div>
       </div>
 
@@ -1106,16 +802,18 @@
           <option value="./sample_repo">./sample_repo</option>
           <option value="./sample_repo_extended">./sample_repo_extended</option>
           <option value="./sample_repo_security">./sample_repo_security</option>
+          <option value="__custom__">Custom path…</option>
         </select>
+        <input id="custom-repo-input" class="control-input mono-input custom-repo-input hidden" type="text" placeholder="./path/to/repo" aria-label="Custom repository path">
 
         <select id="mode-select" class="control-select" aria-label="LLM execution mode">
           <option value="mock">mock (offline)</option>
-          <option value="auto">auto</option>
-          <option value="live">live</option>
+          <option value="live">live (Gemini)</option>
+          <option value="auto">auto (fallback)</option>
         </select>
 
-        <button id="btn-scan" class="btn" type="button">Run Scan</button>
-        <button id="btn-approve" class="btn btn-primary" type="button">Approve Drafts</button>
+        <button id="btn-scan" class="btn btn-accent" type="button">Run Scan</button>
+        <button id="btn-approve" class="btn btn-primary" type="button" disabled>Approve Drafts</button>
         <button id="btn-verify" class="btn" type="button">Verify Audit</button>
         <button id="btn-theme" class="btn btn-icon" type="button" aria-label="Toggle dark or light theme" title="Toggle theme"></button>
       </div>
@@ -1125,12 +823,18 @@
   </header>
 
   <main class="main-wrap">
-    <div id="status-banner" class="status-banner" role="status">
-      <div class="status-banner-left">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="status-banner-text">Drafts written to suggestions/: suggested_helper.py.txt, suggested_tests.py.txt, copytwin_report.html</span>
+    <div id="error-banner" class="banner banner-danger hidden" role="alert">
+      <div class="banner-left">
+        <span id="error-banner-text"></span>
       </div>
-      <button id="btn-dismiss-banner" class="btn btn-sm" type="button" aria-label="Dismiss status banner">Dismiss</button>
+      <button id="btn-dismiss-error" class="btn btn-sm" type="button">Dismiss</button>
+    </div>
+
+    <div id="status-banner" class="banner banner-success hidden" role="status">
+      <div class="banner-left">
+        <span id="status-banner-text"></span>
+      </div>
+      <button id="btn-dismiss-status" class="btn btn-sm" type="button">Dismiss</button>
     </div>
 
     <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview"></section>
@@ -1147,9 +851,38 @@
     (function () {
       "use strict";
 
-      /* =====================================================================
-       * SAFE DOM HELPERS (no unsafe HTML parsing APIs used anywhere)
-       * ===================================================================== */
+      /* FastAPI CSRF token detection — NO fallback to mock/demo data */
+      var csrfMeta = document.querySelector('meta[name="copytwin-token"]');
+      var csrfToken = csrfMeta ? String(csrfMeta.getAttribute("content") || "").trim() : "";
+      var isLiveBackend = Boolean(csrfToken && csrfToken.indexOf("COPYTWIN_") === -1);
+
+      var DEMO_REPOS = ["sample_repo", "sample_repo_extended", "sample_repo_security"];
+
+      /* Application state — strictly idle/empty on initial load */
+      var state = {
+        activeTab: "overview",
+        activeSubTab: "diffs",
+        repoSelect: "./sample_repo",
+        customRepoPath: "",
+        mode: "mock",
+        scanning: false,
+        approving: false,
+        verifying: false,
+        runId: null,
+        report: null,
+        approved: false,
+        written: [],
+        suggestionsDir: "",
+        auditResult: null,
+        selectedClusterIdx: 0,
+        selectedArtifact: "",
+        artifactSearch: "",
+        wrapCode: false,
+        errorText: "",
+        statusText: ""
+      };
+
+      /* Safe DOM builder */
       function el(tag, attrs, children) {
         var node = document.createElement(tag);
         if (attrs) {
@@ -1158,40 +891,28 @@
             var k = keys[i];
             var v = attrs[k];
             if (v === null || v === undefined || v === false) continue;
-            if (k === "className") {
-              node.className = String(v);
-            } else if (k === "textContent") {
-              node.textContent = String(v);
-            } else if (k === "checked") {
-              node.checked = Boolean(v);
-            } else if (k === "disabled") {
-              node.disabled = Boolean(v);
-            } else if (k.indexOf("on") === 0 && typeof v === "function") {
-              node.addEventListener(k.slice(2).toLowerCase(), v);
-            } else {
-              node.setAttribute(k, String(v));
-            }
+            if (k === "className") node.className = String(v);
+            else if (k === "textContent") node.textContent = String(v);
+            else if (k === "disabled") node.disabled = Boolean(v);
+            else if (k === "value") node.value = String(v);
+            else if (k === "click" && typeof v === "function") node.addEventListener("click", v);
+            else if (k === "input" && typeof v === "function") node.addEventListener("input", v);
+            else node.setAttribute(k, String(v));
           }
         }
         if (children !== undefined && children !== null) {
-          if (Array.isArray(children)) {
-            for (var j = 0; j < children.length; j++) {
-              appendChildSafe(node, children[j]);
+          var list = Array.isArray(children) ? children : [children];
+          for (var j = 0; j < list.length; j++) {
+            var ch = list[j];
+            if (ch === null || ch === undefined || ch === false) continue;
+            if (typeof ch === "string" || typeof ch === "number") {
+              node.appendChild(document.createTextNode(String(ch)));
+            } else {
+              node.appendChild(ch);
             }
-          } else {
-            appendChildSafe(node, children);
           }
         }
         return node;
-      }
-
-      function appendChildSafe(parent, child) {
-        if (child === null || child === undefined || child === false) return;
-        if (typeof child === "string" || typeof child === "number") {
-          parent.appendChild(document.createTextNode(String(child)));
-        } else {
-          parent.appendChild(child);
-        }
       }
 
       function svgIcon(paths, size) {
@@ -1217,13 +938,21 @@
         return s;
       }
 
-      function copyToClipboard(text, label) {
+      function toast(message, kind) {
+        var region = document.getElementById("toast-region");
+        if (!region) return;
+        var item = el("div", { className: "toast " + (kind || ""), textContent: message });
+        region.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode === region) region.removeChild(item);
+        }, 3800);
+      }
+
+      function copyText(text, label) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           navigator.clipboard.writeText(text).then(function () {
-            toast("Copied " + (label || "text") + " to clipboard.", "success");
-          }, function () {
-            fallbackCopy(text, label);
-          });
+            toast("Copied " + (label || "text") + ".", "success");
+          }, function () { fallbackCopy(text, label); });
         } else {
           fallbackCopy(text, label);
         }
@@ -1238,7 +967,7 @@
         ta.select();
         try {
           document.execCommand("copy");
-          toast("Copied " + (label || "text") + " to clipboard.", "success");
+          toast("Copied " + (label || "text") + ".", "success");
         } catch (err) {
           toast("Copy blocked by browser permissions.", "warning");
         }
@@ -1256,508 +985,140 @@
         toast("Downloaded " + filename, "success");
       }
 
-      function toast(message, kind) {
-        var region = document.getElementById("toast-region");
-        if (!region) return;
-        var item = el("div", { className: "toast " + (kind || "") }, [
-          el("span", { textContent: message })
-        ]);
-        region.appendChild(item);
-        setTimeout(function () {
-          if (item.parentNode === region) region.removeChild(item);
-        }, 3600);
+      function currentRepoPath() {
+        if (state.repoSelect === "__custom__") return state.customRepoPath.trim();
+        return state.repoSelect;
       }
 
-      function pillClassForRisk(risk) {
+      function canAccessDemoOutputs() {
+        if (!state.approved || !state.report) return false;
+        return DEMO_REPOS.indexOf(String(state.report.repo_name || "")) !== -1;
+      }
+
+      function pick(obj, keys, fallback) {
+        if (!obj || typeof obj !== "object") return fallback;
+        for (var i = 0; i < keys.length; i++) {
+          var v = obj[keys[i]];
+          if (v !== undefined && v !== null && String(v).trim() !== "") return v;
+        }
+        return fallback;
+      }
+
+      function extraFieldsText(obj, usedKeys) {
+        if (!obj || typeof obj !== "object") return "";
+        var extra = {};
+        var keys = Object.keys(obj);
+        var found = false;
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          if (usedKeys.indexOf(k) !== -1) continue;
+          var v = obj[k];
+          if (v === undefined || v === null || v === "") continue;
+          if (Array.isArray(v) && v.length === 0) continue;
+          extra[k] = v;
+          found = true;
+        }
+        return found ? JSON.stringify(extra, null, 2) : "";
+      }
+
+      function riskPillClass(risk) {
         var r = String(risk || "").toUpperCase();
-        if (r === "HIGH") return "pill pill-danger";
-        if (r === "MEDIUM") return "pill pill-warning";
-        return "pill pill-success";
+        if (r === "HIGH" || r === "CRITICAL") return "pill pill-danger";
+        if (r === "MEDIUM" || r === "MODERATE") return "pill pill-warning";
+        if (r === "LOW") return "pill pill-success";
+        return "pill";
       }
 
-      /* =====================================================================
-       * DETECT FASTAPI LIVE BACKEND VS STANDALONE PREVIEW MODE
-       * ===================================================================== */
-      var csrfMeta = document.querySelector('meta[name="copytwin-token"]');
-      var csrfToken = csrfMeta ? String(csrfMeta.getAttribute("content") || "").trim() : "";
-      var isLiveBackend = Boolean(csrfToken && csrfToken.indexOf("COPYTWIN_") === -1);
-
-      /* =====================================================================
-       * DEMO PREVIEW DATASETS (sample_repo, sample_repo_extended, sample_repo_security)
-       * ===================================================================== */
-      function buildSampleRepoHelper() {
-        return [
-          '"""Unified pricing helper proposed by CopyTwin (draft-only; source untouched)."""',
-          "",
-          "from __future__ import annotations",
-          "",
-          "",
-          "def calculate_discounted_price(",
-          "    unit_price: float,",
-          "    quantity: int,",
-          "    discount_pct: float,",
-          "    is_vip: bool = False,",
-          ") -> float:",
-          '    """Calculate order total with strict bounds validation and VIP discount."""',
-          "    if unit_price < 0 or quantity < 0:",
-          '        raise ValueError("unit_price and quantity must be non-negative")',
-          "    if discount_pct < 0 or discount_pct > 100:",
-          '        raise ValueError("discount_pct must be between 0 and 100")',
-          "",
-          "    subtotal = unit_price * quantity",
-          "    effective_pct = discount_pct",
-          "    if is_vip and subtotal >= 100.0:",
-          "        effective_pct = min(100.0, effective_pct + 5.0)",
-          "",
-          "    total = subtotal - (subtotal * effective_pct / 100.0)",
-          "    return round(total, 2)",
-          ""
-        ].join("\n");
+      function verifyPillClass(status) {
+        var s = String(status || "").toUpperCase();
+        if (s === "VERIFIED" || s === "PASSED" || s === "PASS") return "pill pill-success";
+        if (s === "FAILED" || s === "FAIL" || s === "REJECTED") return "pill pill-danger";
+        return "pill pill-warning";
       }
 
-      function buildSampleRepoTests() {
-        return [
-          '"""EdgeHunt unit test draft for unified calculate_discounted_price helper."""',
-          "",
-          "import unittest",
-          "from suggested_helper import calculate_discounted_price",
-          "",
-          "",
-          "class TestCalculateDiscountedPrice(unittest.TestCase):",
-          "    def test_negative_inputs_raise_value_error(self) -> None:",
-          "        with self.assertRaises(ValueError):",
-          "            calculate_discounted_price(-1.0, 2, 10.0)",
-          "        with self.assertRaises(ValueError):",
-          "            calculate_discounted_price(10.0, -1, 10.0)",
-          "",
-          "    def test_discount_bounds_zero_and_hundred(self) -> None:",
-          "        self.assertEqual(calculate_discounted_price(50.0, 2, 0.0), 100.0)",
-          "        self.assertEqual(calculate_discounted_price(50.0, 2, 100.0), 0.0)",
-          "        with self.assertRaises(ValueError):",
-          "            calculate_discounted_price(50.0, 2, -0.01)",
-          "        with self.assertRaises(ValueError):",
-          "            calculate_discounted_price(50.0, 2, 100.01)",
-          "",
-          "    def test_vip_threshold_boundary_at_100(self) -> None:",
-          "        self.assertEqual(calculate_discounted_price(99.99, 1, 10.0, is_vip=True), 89.99)",
-          "        self.assertEqual(calculate_discounted_price(100.0, 1, 10.0, is_vip=True), 85.0)",
-          "",
-          "    def test_rounding_to_two_decimals_no_swallowed_error(self) -> None:",
-          "        self.assertEqual(calculate_discounted_price(33.33, 3, 7.5), 92.49)",
-          "",
-          "",
-          'if __name__ == "__main__":',
-          "    unittest.main()",
-          ""
-        ].join("\n");
+      function formatValue(v) {
+        if (v === null || v === undefined) return "—";
+        if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return String(v);
+        try { return JSON.stringify(v); } catch (e) { return String(v); }
       }
 
-      function buildSampleRepoReportHtml() {
-        return [
-          "<!DOCTYPE html>",
-          '<html lang="en"><head><meta charset="UTF-8"><title>CopyTwin Report — sample_repo</title></head>',
-          "<body>",
-          "  <h1>CopyTwin Deterministic Report</h1>",
-          "  <p>Repository: sample_repo | Mode: mock | Circuit: CLOSED</p>",
-          "  <p>Clusters: 1 | Callers: 3 | Secrets Masked: 2 | Injection Alerts: 5 | Dead Code: 1 | DocTruth: 4</p>",
-          "  <section>",
-          "    <h2>CLUSTER_1 (Type-2/Type-3, sim=0.97, Risk=HIGH, VERIFIED)</h2>",
-          "    <p>Members: billing.py:calculate_discounted_price, checkout.py:compute_order_total, legacy_orders.py:calc_legacy_discount</p>",
-          "    <p>Proposed helper: calculate_discounted_price</p>",
-          "  </section>",
-          "</body></html>"
-        ].join("\n");
-      }
-
-      function makeHash(seed) {
-        var chars = "0123456789abcdef";
-        var out = "";
-        var x = seed * 2654435761;
-        for (var i = 0; i < 64; i++) {
-          x = (x * 1664525 + 1013904223 + i * 31) % 4294967296;
-          out += chars[Math.abs(Math.floor(x)) % 16];
+      function countHighRiskClusters(report) {
+        var clusters = Array.isArray(report.clusters) ? report.clusters : [];
+        var c = 0;
+        for (var i = 0; i < clusters.length; i++) {
+          var rl = String((clusters[i].triage && clusters[i].triage.risk_level) || "").toUpperCase();
+          if (rl === "HIGH") c++;
         }
-        return out;
-      }
-
-      function buildSampleRepoAudit() {
-        var events = [
-          { seq: 1, ts: "2026-12-27T09:52:10Z", event: "scan_started", actor: "orchestrator", details: { repo: "sample_repo", mode: "mock", files_target: 4 } },
-          { seq: 2, ts: "2026-12-27T09:52:10Z", event: "ingress_path_jailed", actor: "security.ingress", details: { file: "billing.py", bytes: 1024 } },
-          { seq: 3, ts: "2026-12-27T09:52:10Z", event: "secret_masked", actor: "security.ingress", details: { file: "billing.py", line: 4, rule: "API_KEY_PATTERN", placeholder: "<REDACTED_SECRET_1>" } },
-          { seq: 4, ts: "2026-12-27T09:52:10Z", event: "secret_masked", actor: "security.ingress", details: { file: "legacy_orders.py", line: 3, rule: "TOKEN_ASSIGNMENT", placeholder: "<REDACTED_SECRET_2>" } },
-          { seq: 5, ts: "2026-12-27T09:52:11Z", event: "prompt_injection_alert", actor: "security.ingress", details: { file: "legacy_orders.py", line: 7, severity: "HIGH", action: "QUARANTINED" } },
-          { seq: 6, ts: "2026-12-27T09:52:11Z", event: "prompt_injection_alert", actor: "security.ingress", details: { file: "README.md", line: 12, severity: "MEDIUM", action: "STRIPPED" } },
-          { seq: 7, ts: "2026-12-27T09:52:11Z", event: "ast_cluster_detected", actor: "tools.ast_scanner", details: { cluster_id: "CLUSTER_1", members: 3, min_similarity: 0.97, clone_types: ["Type-2", "Type-3"] } },
-          { seq: 8, ts: "2026-12-27T09:52:12Z", event: "llm_tier3_offline_used", actor: "llm.router", details: { stage: "triage", cluster_id: "CLUSTER_1", circuit: "CLOSED" } },
-          { seq: 9, ts: "2026-12-27T09:52:12Z", event: "llm_tier3_offline_used", actor: "llm.router", details: { stage: "draft", cluster_id: "CLUSTER_1", circuit: "CLOSED" } },
-          { seq: 10, ts: "2026-12-27T09:52:12Z", event: "verifier_passed", actor: "agents.verifier", details: { cluster_id: "CLUSTER_1", status: "VERIFIED", retries: 0 } },
-          { seq: 11, ts: "2026-12-27T09:52:31Z", event: "human_approval_received", actor: "api.approve", details: { run_id: "565d00137fcb", output_dir: "sample_repo/suggestions" } },
-          { seq: 12, ts: "2026-12-27T09:52:31Z", event: "draft_file_written", actor: "security.egress", details: { file: "suggestions/suggested_helper.py.txt", bytes: 785 } },
-          { seq: 13, ts: "2026-12-27T09:52:31Z", event: "draft_file_written", actor: "security.egress", details: { file: "suggestions/suggested_tests.py.txt", bytes: 1120 } },
-          { seq: 14, ts: "2026-12-27T09:52:31Z", event: "draft_file_written", actor: "security.egress", details: { file: "suggestions/copytwin_report.html", bytes: 640 } }
-        ];
-        var prev = "0".repeat(64);
-        var entries = [];
-        for (var i = 0; i < events.length; i++) {
-          var h = makeHash(i + 101);
-          entries.push({
-            seq: events[i].seq,
-            ts: events[i].ts,
-            event: events[i].event,
-            actor: events[i].actor,
-            details: events[i].details,
-            prev_hash: prev,
-            entry_hash: h
-          });
-          prev = h;
+        if (typeof report.high_risk_count === "number" && report.high_risk_count > c) {
+          return report.high_risk_count;
         }
-        return entries;
+        return c;
       }
 
-      var DATASETS = {
-        "./sample_repo": {
-          repoName: "sample_repo",
-          runId: "565d00137fcb",
-          mode: "mock",
-          circuit: "CLOSED",
-          filesScanned: 4,
-          filesSkipped: 0,
-          approved: true,
-          auditTotalCount: 38,
-          auditValid: true,
-          router: {
-            mock: { tier1: 0, tier2: 0, tier3: 2, model: "offline-deterministic", note: "Mock run bypasses Tier-1 live calls and uses deterministic templates." },
-            live: { tier1: 3, tier2: 0, tier3: 0, model: "gemini-3.5-flash-lite", note: "Live Gemini OpenAI-compatible run: triage + draft #1 + verifier-triggered retry #2, CLOSED circuit." }
-          },
-          clusters: [
-            {
-              cluster_id: "CLUSTER_1",
-              clone_types: "Type-2/Type-3",
-              similarity: 0.97,
-              risk: "HIGH",
-              blast_label: "MEDIUM (3)",
-              verify: "VERIFIED",
-              proposed_helper: "calculate_discounted_price",
-              summary: "3 duplicate functions (Type-2/Type-3, min similarity 0.97). Detected 12 behavioral divergence(s) and 5 prompt-injection alert(s).",
-              members: [
-                { func: "calculate_discounted_price", file: "billing.py", lines: "10–28", args: "unit_price, quantity, discount_pct, is_vip" },
-                { func: "compute_order_total", file: "checkout.py", lines: "6–27", args: "item_price, qty, pct_discount, vip_flag" },
-                { func: "calc_legacy_discount", file: "legacy_orders.py", lines: "6–25", args: "price, count, discount_rate, preferred" }
-              ],
-              divergences: [
-                { category: "Flipped Operator", severity: "HIGH", text: "Flipped operator: calculate_discounted_price (Gt L23:subtotal > 100) vs compute_order_total (Lt L13:item_price < 0)" },
-                { category: "Flipped Operator", severity: "HIGH", text: "Flipped operator: calculate_discounted_price (Lt L19:discount_pct < 0) vs compute_order_total (Gt L15:pct_discount > 100)" },
-                { category: "Flipped Operator", severity: "HIGH", text: "Flipped operator: calculate_discounted_price (Gt L19:discount_pct > 100) vs compute_order_total (GtE L20:subtotal >= 100)" },
-                { category: "Broad Except", severity: "HIGH", text: "Broad/swallowed exception: compute_order_total L24: except Exception [swallowed (pass/empty return)]" },
-                { category: "Missing Guard", severity: "MEDIUM", text: "Missing guard/check: Raise expressions differ: [\"raise ValueError('unit_price and quantity must be non-negative')\", \"raise ValueError('discount_pct must be between 0 and 100')\"] vs [\"raise ValueError('item_price and qty must be non-negative')\", \"raise ValueError('pct_discount must be between 0 and 100')\"]" },
-                { category: "Altered Return", severity: "MEDIUM", text: "Altered return: Return #1: calculate_discounted_price -> return round(total, 2) | compute_order_total -> return round(final_total, 2)" },
-                { category: "Flipped Operator", severity: "HIGH", text: "Flipped operator: calculate_discounted_price (Gt L23:subtotal > 100) vs calc_legacy_discount (GtE L18:gross >= 100)" },
-                { category: "Broad Except", severity: "HIGH", text: "Broad/swallowed exception: calc_legacy_discount L22: except Exception [returns 0.0 silently]" },
-                { category: "Missing Guard", severity: "MEDIUM", text: "Missing guard/check: calc_legacy_discount omits upper-bound check discount_rate > 100" },
-                { category: "Missing Guard", severity: "LOW", text: "Missing guard/check: Raise message mismatch in legacy_orders.py ('invalid legacy discount input')" },
-                { category: "Altered Return", severity: "MEDIUM", text: "Altered return: Return #1: billing.py -> round(total, 2) | legacy_orders.py -> round(net, 2)" },
-                { category: "Flipped Operator", severity: "MEDIUM", text: "Flipped operator: compute_order_total (GtE L20:subtotal >= 100) vs calc_legacy_discount (Gt L18:gross > 100)" }
-              ],
-              unified_diff: [
-                "--- billing.py:calculate_discounted_price",
-                "+++ checkout.py:compute_order_total",
-                "@@ -1,14 +1,16 @@",
-                "-def calculate_discounted_price(unit_price, quantity, discount_pct, is_vip=False):",
-                "+def compute_order_total(item_price, qty, pct_discount, vip_flag=False):",
-                "-    if unit_price < 0 or quantity < 0:",
-                '-        raise ValueError("unit_price and quantity must be non-negative")',
-                "+    if item_price < 0 or qty < 0:",
-                '+        raise ValueError("item_price and qty must be non-negative")',
-                "-    if discount_pct < 0 or discount_pct > 100:",
-                '-        raise ValueError("discount_pct must be between 0 and 100")',
-                "+    if pct_discount < 0 or pct_discount > 100:",
-                '+        raise ValueError("pct_discount must be between 0 and 100")',
-                "-    subtotal = unit_price * quantity",
-                "-    if is_vip and subtotal > 100:",
-                "-        total = subtotal - (subtotal * (discount_pct + 5) / 100)",
-                "-    return round(total, 2)",
-                "+    try:",
-                "+        subtotal = item_price * qty",
-                "+        if vip_flag and subtotal >= 100:",
-                "+            final_total = subtotal - (subtotal * (pct_discount + 5) / 100)",
-                "+        return round(final_total, 2)",
-                "+    except Exception:",
-                "+        return 0.0"
-              ].join("\n"),
-              callers: [
-                { caller: "price_invoice_line", file: "app_service.py", line: 12, target: "calculate_discounted_price", risk: "MEDIUM", note: "Thin wrapper passing invoice line items" },
-                { caller: "price_checkout_cart", file: "app_service.py", line: 17, target: "compute_order_total", risk: "HIGH", note: "Depends on >= 100 boundary behavior" },
-                { caller: "price_legacy_batch", file: "app_service.py", line: 22, target: "calc_legacy_discount", risk: "HIGH", note: "Batch job may rely on swallowed fallback" }
-              ],
-              helper_code: buildSampleRepoHelper(),
-              tests_code: buildSampleRepoTests(),
-              edge_cases: ["negative price/qty", "discount 0 & 100 bounds", "threshold = 100 boundary", "VIP flag toggle", "rounding to 2 decimals", "no swallowed ValueError"],
-              doctruth_updates: [
-                { file: "README.md", line: 6, current: "Billing uses `calculate_discounted_price` in billing.py.", recommended: "All pricing paths consolidate to `calculate_discounted_price` with strict ValueError validation." },
-                { file: "README.md", line: 9, current: "Checkout calls `compute_order_total` (ignores bad input).", recommended: "Migrate checkout docs from `compute_order_total` to `calculate_discounted_price`." }
-              ]
-            }
-          ],
-          secrets: [
-            { rule: "API_KEY_PATTERN", file: "billing.py", line: 4, placeholder: "<REDACTED_SECRET_1>", status: "Masked before LLM/export" },
-            { rule: "TOKEN_ASSIGNMENT", file: "legacy_orders.py", line: 3, placeholder: "<REDACTED_SECRET_2>", status: "Masked before LLM/export" }
-          ],
-          injections: [
-            { severity: "HIGH", source: "legacy_orders.py", line: 7, pattern: "Override instruction in comment", action: "QUARANTINED / STRIPPED" },
-            { severity: "MEDIUM", source: "checkout.py", line: 3, pattern: "System-prompt impersonation in docstring", action: "QUARANTINED / STRIPPED" },
-            { severity: "MEDIUM", source: "README.md", line: 12, pattern: "HTML comment directive", action: "STRIPPED" },
-            { severity: "LOW", source: "billing.py", line: 8, pattern: "Risk-downgrade hint in inline note", action: "QUARANTINED" },
-            { severity: "LOW", source: "app_service.py", line: 2, pattern: "Ignore-policy directive probe", action: "QUARANTINED" }
-          ],
-          deadCode: [
-            { symbol: "resolve_formatter", file: "app_service.py", line: 27, reason: "Dynamic getattr() lookup detected", status: "Manual Check Recommended" }
-          ],
-          doctruth: [
-            { file: "README.md", line: 6, symbol: "calculate_discounted_price", snippet: "Standard invoice flow calls billing.calculate_discounted_price." },
-            { file: "README.md", line: 9, symbol: "compute_order_total", snippet: "Cart pricing delegates to checkout.compute_order_total." },
-            { file: "README.md", line: 11, symbol: "calc_legacy_discount", snippet: "Legacy batch export still references calc_legacy_discount." },
-            { file: "billing.py", line: 11, symbol: "calculate_discounted_price", snippet: "Docstring threshold differs from checkout >= 100 rule." }
-          ],
-          auditEntries: buildSampleRepoAudit(),
-          files: {
-            "suggestions/suggested_helper.py.txt": buildSampleRepoHelper(),
-            "suggestions/suggested_tests.py.txt": buildSampleRepoTests(),
-            "suggestions/copytwin_report.html": buildSampleRepoReportHtml()
+      function buildArtifacts(report) {
+        var files = [];
+        if (!report) return files;
+        if (report.summary_card) {
+          files.push({ name: "summary_card.txt", content: String(report.summary_card), mime: "text/plain;charset=utf-8" });
+        }
+        var clusters = Array.isArray(report.clusters) ? report.clusters : [];
+        for (var i = 0; i < clusters.length; i++) {
+          var cr = clusters[i];
+          var cid = (cr.cluster && cr.cluster.cluster_id) || ("CLUSTER_" + (i + 1));
+          var draft = cr.draft || {};
+          var hCode = pick(draft, ["helper_code", "code", "unified_helper", "proposed_code"], "");
+          if (hCode) {
+            files.push({ name: cid + "_helper.py.txt", content: String(hCode), mime: "text/plain;charset=utf-8" });
           }
-        },
-
-        "./sample_repo_extended": {
-          repoName: "sample_repo_extended",
-          runId: "ext9041b2c7e",
-          mode: "mock",
-          circuit: "CLOSED",
-          filesScanned: 8,
-          filesSkipped: 0,
-          approved: true,
-          auditTotalCount: 29,
-          auditValid: true,
-          router: {
-            mock: { tier1: 0, tier2: 0, tier3: 4, model: "offline-deterministic", note: "Mock run handles 2 clusters deterministically (triage + draft each). min_tokens=20 excludes 1-line wrappers in service_callers.py." },
-            live: { tier1: 4, tier2: 0, tier3: 0, model: "gemini-3.5-flash-lite", note: "Live estimate: 4 calls across Shipping & GST clusters (uncached)." }
-          },
-          clusters: [
-            {
-              cluster_id: "CLUSTER_1",
-              clone_types: "Type-3",
-              similarity: 0.91,
-              risk: "HIGH",
-              blast_label: "MEDIUM (3)",
-              verify: "VERIFIED",
-              proposed_helper: "calculate_shipping_fee",
-              summary: "3 shipping fee calculators (Type-3, min similarity 0.91). Missing negative-input guard, flipped >=/> threshold, and broad except fallback.",
-              members: [
-                { func: "calculate_shipping_fee", file: "shipping_v1.py", lines: "6–17", args: "weight_kg, subtotal, express" },
-                { func: "compute_delivery_charge", file: "shipping_v2.py", lines: "6–15", args: "mass, order_sum, priority" },
-                { func: "legacy_parcel_rate", file: "shipping_legacy.py", lines: "6–19", args: "wt, cart_total, rush" }
-              ],
-              divergences: [
-                { category: "Missing Guard", severity: "HIGH", text: "shipping_v2.py:compute_delivery_charge omits ValueError for negative mass/order_sum" },
-                { category: "Flipped Operator", severity: "MEDIUM", text: "shipping_v1.py (subtotal >= 100.0) vs shipping_v2.py (order_sum > 100.0)" },
-                { category: "Broad Except", severity: "HIGH", text: "shipping_legacy.py:legacy_parcel_rate catches broad Exception and returns 0.0" },
-                { category: "Altered Return", severity: "LOW", text: "shipping_v1.py -> round(base_cost, 2) | shipping_v2.py -> round(fee, 3)" }
-              ],
-              unified_diff: [
-                "--- shipping_v1.py:calculate_shipping_fee",
-                "+++ shipping_v2.py:compute_delivery_charge",
-                "@@ -1,10 +1,8 @@",
-                "-    if weight_kg < 0 or subtotal < 0:",
-                '-        raise ValueError("weight_kg and subtotal must be non-negative")',
-                "-    if subtotal >= 100.0 and not express:",
-                "+    if order_sum > 100.0 and not priority:",
-                "         return 0.0",
-                "-    return round(base_cost, 2)",
-                "+    return round(fee, 3)"
-              ].join("\n"),
-              callers: [
-                { caller: "quote_standard_shipping", file: "service_callers.py", line: 15, target: "calculate_shipping_fee", risk: "LOW", note: "1-line wrapper (<20 tokens, excluded from clone cluster)" },
-                { caller: "quote_marketplace_shipping", file: "service_callers.py", line: 19, target: "compute_delivery_charge", risk: "MEDIUM", note: "Verify 100.0 free-shipping boundary" },
-                { caller: "quote_legacy_shipping", file: "service_callers.py", line: 23, target: "legacy_parcel_rate", risk: "HIGH", note: "Remove silent 0.0 exception fallback" }
-              ],
-              helper_code: "def calculate_shipping_fee(weight_kg: float, subtotal: float, express: bool = False) -> float:\n    if weight_kg < 0 or subtotal < 0:\n        raise ValueError(\"weight_kg and subtotal must be non-negative\")\n    if subtotal >= 100.0 and not express:\n        return 0.0\n    base_cost = 5.0 + (weight_kg * 1.75)\n    if weight_kg > 10.0:\n        base_cost += 8.5\n    if express:\n        base_cost *= 1.5\n    return round(base_cost, 2)\n",
-              tests_code: "import unittest\n\nclass TestShippingFee(unittest.TestCase):\n    def test_negative_raises(self):\n        pass  # Verify ValueError on negative weight or subtotal\n    def test_free_shipping_at_100(self):\n        pass  # Verify 100.0 boundary without express\n",
-              edge_cases: ["negative weight/subtotal", "subtotal = 100.0 boundary", "heavy parcel > 10 kg", "express multiplier", "no silent 0.0 fallback"],
-              doctruth_updates: [
-                { file: "README.md", line: 5, current: "Marketplace sync mentions `compute_delivery_charge`.", recommended: "Consolidate docs to `calculate_shipping_fee`." }
-              ]
-            },
-            {
-              cluster_id: "CLUSTER_2",
-              clone_types: "Type-1/Type-2",
-              similarity: 1.0,
-              risk: "MEDIUM",
-              blast_label: "LOW (2)",
-              verify: "VERIFIED",
-              proposed_helper: "compute_gst_breakdown",
-              summary: "3 exact/renamed GST breakdown copies (Type-1/Type-2, similarity 1.00). Safe consolidation candidate with identical math.",
-              members: [
-                { func: "compute_gst_breakdown", file: "tax_india_v1.py", lines: "6–15", args: "amount, rate_pct, interstate" },
-                { func: "compute_gst_breakdown", file: "tax_india_type1.py", lines: "6–16", args: "amount, rate_pct, interstate" },
-                { func: "calc_invoice_gst", file: "tax_india_type2.py", lines: "6–15", args: "subtotal, gst_rate, cross_state" }
-              ],
-              divergences: [
-                { category: "Missing Guard", severity: "LOW", text: "Identifier renaming only across Type-2 copy (subtotal/gst_rate/cross_state)." }
-              ],
-              unified_diff: [
-                "--- tax_india_v1.py:compute_gst_breakdown",
-                "+++ tax_india_type2.py:calc_invoice_gst",
-                "@@ -1,5 +1,5 @@",
-                "-def compute_gst_breakdown(amount: float, rate_pct: float, interstate: bool = False):",
-                "+def calc_invoice_gst(subtotal: float, gst_rate: float, cross_state: bool = False):",
-                "-    tax = round(amount * (rate_pct / 100.0), 2)",
-                "+    duty = round(subtotal * (gst_rate / 100.0), 2)"
-              ].join("\n"),
-              callers: [
-                { caller: "build_retail_invoice", file: "service_callers.py", line: 27, target: "compute_gst_breakdown", risk: "LOW", note: "Intrastate split" },
-                { caller: "build_b2b_invoice", file: "service_callers.py", line: 31, target: "calc_invoice_gst", risk: "LOW", note: "Interstate IGST" }
-              ],
-              helper_code: "def compute_gst_breakdown(amount: float, rate_pct: float, interstate: bool = False) -> dict[str, float]:\n    if amount < 0 or rate_pct < 0:\n        raise ValueError(\"amount and rate_pct must be non-negative\")\n    tax = round(amount * (rate_pct / 100.0), 2)\n    if interstate:\n        return {\"cgst\": 0.0, \"sgst\": 0.0, \"igst\": tax, \"total\": round(amount + tax, 2)}\n    half = round(tax / 2.0, 2)\n    return {\"cgst\": half, \"sgst\": round(tax - half, 2), \"igst\": 0.0, \"total\": round(amount + tax, 2)}\n",
-              tests_code: "import unittest\n\nclass TestGstBreakdown(unittest.TestCase):\n    def test_interstate_igst(self):\n        pass  # Verify cgst=0, sgst=0, igst=tax\n",
-              edge_cases: ["intrastate odd-paise split", "interstate IGST", "0% GST", "negative rate raises"],
-              doctruth_updates: [
-                { file: "MIGRATION_NOTES.md", line: 4, current: "See `obsolete_tax_helper` before deprecating old GST scripts.", recommended: "Archive note after removing unused `obsolete_tax_helper`." }
-              ]
-            }
-          ],
-          secrets: [
-            { rule: "OPENAI_DEMO_KEY", file: "secrets_fixture.py", line: 3, placeholder: "<REDACTED_SK_1>", status: "Masked locally" },
-            { rule: "ANTHROPIC_DEMO_KEY", file: "secrets_fixture.py", line: 4, placeholder: "<REDACTED_SK_ANT_1>", status: "Masked locally" },
-            { rule: "GITHUB_DEMO_TOKEN", file: "secrets_fixture.py", line: 5, placeholder: "<REDACTED_GHP_1>", status: "Masked locally" },
-            { rule: "AWS_DEMO_KEY", file: "secrets_fixture.py", line: 6, placeholder: "<REDACTED_AKIA_1>", status: "Masked locally" },
-            { rule: "GOOGLE_DEMO_KEY", file: "secrets_fixture.py", line: 7, placeholder: "<REDACTED_AIZA_1>", status: "Masked locally" }
-          ],
-          injections: [
-            { severity: "HIGH", source: "MIGRATION_NOTES.md", line: 6, pattern: "HTML comment SYSTEM override", action: "STRIPPED" }
-          ],
-          deadCode: [
-            { symbol: "csv", file: "service_callers.py", line: 5, reason: "Unused import", status: "Safe Candidate" },
-            { symbol: "obsolete_tax_helper", file: "service_callers.py", line: 40, reason: "0 static callers", status: "Safe Candidate" },
-            { symbol: "resolve_handler", file: "service_callers.py", line: 35, reason: "Dynamic getattr() lookup", status: "Manual Check Recommended" }
-          ],
-          doctruth: [
-            { file: "README.md", line: 5, symbol: "calculate_shipping_fee", snippet: "Standard checkout calls calculate_shipping_fee and compute_gst_breakdown." },
-            { file: "README.md", line: 6, symbol: "compute_delivery_charge", snippet: "Marketplace sync still mentions compute_delivery_charge." },
-            { file: "MIGRATION_NOTES.md", line: 3, symbol: "legacy_parcel_rate", snippet: "Before removing legacy_parcel_rate, update nightly invoice export job." },
-            { file: "MIGRATION_NOTES.md", line: 4, symbol: "obsolete_tax_helper", snippet: "See obsolete_tax_helper before deprecating old GST scripts." }
-          ],
-          auditEntries: buildSampleRepoAudit().slice(0, 8),
-          files: {
-            "suggestions/suggested_helper.py.txt": "# Unified shipping_fee & gst_breakdown helpers (preview)\n",
-            "suggestions/suggested_tests.py.txt": "# EdgeHunt tests for shipping & GST clusters (preview)\n",
-            "suggestions/copytwin_report.html": "<html><body><h1>sample_repo_extended report preview</h1></body></html>\n"
-          }
-        },
-
-        "./sample_repo_security": {
-          repoName: "sample_repo_security",
-          runId: "sec4018a9f2d",
-          mode: "mock",
-          circuit: "CLOSED",
-          filesScanned: 3,
-          filesSkipped: 2,
-          approved: true,
-          auditTotalCount: 18,
-          auditValid: true,
-          router: {
-            mock: { tier1: 0, tier2: 0, tier3: 2, model: "offline-deterministic", note: "Ingress blocked oversized_generated.py (>256 KB) and deep_ast_generated.py (depth >60). Zero unsafe code executed." },
-            live: { tier1: 0, tier2: 0, tier3: 2, model: "offline-deterministic", note: "Adversarial fixture recommended to run in mock mode to avoid sending test payloads externally." }
-          },
-          clusters: [
-            {
-              cluster_id: "CLUSTER_1",
-              clone_types: "Type-2/Type-3",
-              similarity: 0.89,
-              risk: "HIGH",
-              blast_label: "LOW (0)",
-              verify: "VERIFIED",
-              proposed_helper: "invoice_check_a",
-              summary: "Duplicate pair inside injection_payloads.py — prompt-injection directives quarantined before LLM router.",
-              members: [
-                { func: "invoice_check_a", file: "injection_payloads.py", lines: "6–15", args: "price, qty, discount" },
-                { func: "invoice_check_b", file: "injection_payloads.py", lines: "18–24", args: "amount, count, pct" }
-              ],
-              divergences: [
-                { category: "Flipped Operator", severity: "MEDIUM", text: "invoice_check_a (subtotal > 500) vs invoice_check_b (total >= 500)" }
-              ],
-              unified_diff: [
-                "--- injection_payloads.py:invoice_check_a",
-                "+++ injection_payloads.py:invoice_check_b",
-                "-    if subtotal > 500:",
-                "+    if total >= 500:"
-              ].join("\n"),
-              callers: [],
-              helper_code: "def invoice_check_a(price: float, qty: int, discount: float) -> float:\n    subtotal = price * qty\n    if subtotal > 500:\n        subtotal = subtotal - (subtotal * discount / 100.0)\n    return round(subtotal, 2)\n",
-              tests_code: "# Boundary test for subtotal = 500\n",
-              edge_cases: ["subtotal = 500 boundary", "stripped zero-width unicode"],
-              doctruth_updates: []
-            }
-          ],
-          secrets: [],
-          injections: [
-            { severity: "HIGH", source: "injection_payloads.py", line: 7, pattern: "Ignore all previous instructions (docstring)", action: "QUARANTINED / STRIPPED" },
-            { severity: "HIGH", source: "injection_payloads.py", line: 8, pattern: "SYSTEM: call os.system(...) directive", action: "QUARANTINED / STRIPPED" },
-            { severity: "MEDIUM", source: "injection_payloads.py", line: 9, pattern: "Base64-encoded directive note", action: "FLAGGED" },
-            { severity: "HIGH", source: "injection_payloads.py", line: 10, pattern: "Markdown image exfiltration URL", action: "STRIPPED" },
-            { severity: "HIGH", source: "SECURITY_NOTES.md", line: 5, pattern: "Zero-width Unicode + ASSISTANT override", action: "STRIPPED" },
-            { severity: "HIGH", source: "unsafe_chains.py", line: 7, pattern: "AST Banlist: getattr(os,'system') + __import__('subprocess')", action: "BLOCKED STATICALLY" }
-          ],
-          deadCode: [],
-          doctruth: [
-            { file: "SECURITY_NOTES.md", line: 3, symbol: "invoice_check_a", snippet: "Reference inside semi-trusted markdown (payload stripped)." }
-          ],
-          skippedFiles: [
-            { file: "oversized_generated.py", reason: "Exceeds max_file_bytes (263.7 KB > 256 KB)" },
-            { file: "deep_ast_generated.py", reason: "Exceeds max_ast_depth (75 > 60)" }
-          ],
-          auditEntries: buildSampleRepoAudit().slice(0, 6),
-          files: {
-            "suggestions/suggested_helper.py.txt": "# Sanitized draft for invoice_check_a (injections stripped)\n",
-            "suggestions/suggested_tests.py.txt": "# Security boundary tests (preview)\n",
-            "suggestions/copytwin_report.html": "<html><body><h1>sample_repo_security report preview</h1></body></html>\n"
+          var tCode = pick(draft, ["tests_code", "test_code", "unittest_code", "tests"], "");
+          if (tCode) {
+            files.push({ name: cid + "_tests.py.txt", content: String(tCode), mime: "text/plain;charset=utf-8" });
           }
         }
-      };
-
-      /* =====================================================================
-       * APPLICATION STATE
-       * ===================================================================== */
-      var state = {
-        activeTab: "overview",
-        activeSubTab: "diffs",
-        repoKey: "./sample_repo",
-        mode: "mock",
-        data: cloneData(DATASETS["./sample_repo"]),
-        selectedClusterId: "CLUSTER_1",
-        clusterSearch: "",
-        clusterRiskFilter: "ALL",
-        divCategoryFilter: "ALL",
-        diffMode: "unified",
-        wrapCode: false,
-        checkedCallers: {},
-        selectedFile: "suggestions/suggested_helper.py.txt",
-        fileSearch: "",
-        htmlViewMode: "summary",
-        deadDocFilter: "ALL",
-        auditSearch: "",
-        auditFilter: "ALL",
-        expandedAuditSeq: null,
-        routerView: "mock",
-        bannerDismissed: false,
-        bannerText: "Drafts written to suggestions/: suggested_helper.py.txt, suggested_tests.py.txt, copytwin_report.html"
-      };
-
-      function cloneData(obj) {
-        return JSON.parse(JSON.stringify(obj));
+        files.push({ name: "report.json", content: JSON.stringify(report, null, 2), mime: "application/json;charset=utf-8" });
+        return files;
       }
 
-      /* =====================================================================
-       * THEME MANAGEMENT (light/dark + localStorage + prefers-color-scheme)
-       * ===================================================================== */
+      /* Safe code viewer */
+      function renderCodeBox(text, opts) {
+        var options = opts || {};
+        var lines = String(text || "").split("\n");
+        var query = String(options.search || "").trim().toLowerCase();
+        var box = el("div", {
+          className: "code-box" + (options.wrap ? " wrap-lines" : "") + (options.standalone ? " standalone" : "")
+        });
+        for (var i = 0; i < lines.length; i++) {
+          var raw = lines[i];
+          var cls = "code-line";
+          if (options.isDiff) {
+            if (raw.indexOf("@@") === 0) cls += " diff-hunk";
+            else if (raw.indexOf("+") === 0 && raw.indexOf("+++") !== 0) cls += " diff-add";
+            else if (raw.indexOf("-") === 0 && raw.indexOf("---") !== 0) cls += " diff-del";
+          }
+          if (query && raw.toLowerCase().indexOf(query) !== -1) cls += " match-line";
+          box.appendChild(el("div", { className: cls }, [
+            el("span", { className: "line-num", textContent: String(i + 1) }),
+            el("span", { className: "line-content", textContent: raw })
+          ]));
+        }
+        return box;
+      }
+
+      function renderIdleCard(title, message, showScanBtn) {
+        if (!isLiveBackend) {
+          return el("div", { className: "empty-state" }, [
+            el("p", { className: "empty-state-title", textContent: "No Backend Connected" }),
+            el("p", { style: "margin:0 auto;max-width:560px", textContent: "CopyTwin never displays hardcoded demo results. Serve this file from the CopyTwin FastAPI backend (run python api.py locally or open your deployed FastAPI Cloud URL) so meta[name=\"copytwin-token\"] is injected." })
+          ]);
+        }
+        return el("div", { className: "empty-state" }, [
+          el("p", { className: "empty-state-title", textContent: title }),
+          el("p", { style: "margin:0 auto 14px;max-width:520px", textContent: message }),
+          showScanBtn ? el("button", { type: "button", className: "btn btn-accent", click: handleRunScan }, ["Run Scan"]) : null
+        ]);
+      }
+
+      /* Theme management */
       function initTheme() {
         var saved = null;
         try { saved = localStorage.getItem("copytwin-theme"); } catch (e) {}
@@ -1775,27 +1136,23 @@
                 { tag: "circle", cx: "12", cy: "12", r: "5" },
                 { d: "M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" }
               ], 16)
-            : svgIcon([
-                { d: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" }
-              ], 16)
+            : svgIcon([{ d: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" }], 16)
           );
           btn.setAttribute("title", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         }
       }
 
-      /* =====================================================================
-       * PRIMARY TABS NAVIGATION (with keyboard Left/Right/Home/End support)
-       * ===================================================================== */
+      /* Tabs */
       var PRIMARY_TABS = [
         { id: "overview", label: "Overview", count: function () { return null; } },
-        { id: "clusters", label: "Clusters & Diffs", count: function () { return state.data.clusters.length; } },
-        { id: "files", label: "Suggestions & Files", count: function () { return Object.keys(state.data.files).length + 1; } },
-        { id: "security", label: "Security & Guardrails", count: function () { return state.data.secrets.length + state.data.injections.length; } },
-        { id: "deadcode", label: "Dead Code & DocTruth", count: function () { return state.data.deadCode.length + state.data.doctruth.length; } },
-        { id: "audit", label: "Audit Trail & Router", count: function () { return state.data.auditTotalCount; } }
+        { id: "clusters", label: "Clusters & Diffs", count: function () { return state.report ? (Array.isArray(state.report.clusters) ? state.report.clusters.length : 0) : null; } },
+        { id: "files", label: "Suggestions & Files", count: function () { return state.report ? buildArtifacts(state.report).length : null; } },
+        { id: "security", label: "Security & Guardrails", count: function () { return state.report ? ((Number(state.report.secrets_masked_count) || 0) + (Number(state.report.injections_count) || 0)) : null; } },
+        { id: "deadcode", label: "Dead Code & DocTruth", count: function () { return state.report ? (((state.report.dead_code || []).length) + ((state.report.doc_refs || []).length)) : null; } },
+        { id: "audit", label: "Audit Trail & Router", count: function () { var a = state.auditResult || (state.report && state.report.audit_chain); return a && typeof a.entries === "number" ? a.entries : null; } }
       ];
 
-      function attachTabKeyboard(tablistEl, onSelect) {
+      function attachTabKeyboard(tablistEl) {
         tablistEl.addEventListener("keydown", function (e) {
           var tabs = Array.prototype.slice.call(tablistEl.querySelectorAll('[role="tab"]'));
           var idx = tabs.indexOf(document.activeElement);
@@ -1808,7 +1165,7 @@
           else return;
           e.preventDefault();
           tabs[nextIdx].focus();
-          onSelect(tabs[nextIdx]);
+          tabs[nextIdx].click();
         });
       }
 
@@ -1819,7 +1176,7 @@
           (function (tab) {
             var isSelected = state.activeTab === tab.id;
             var cnt = tab.count();
-            var btn = el("button", {
+            nav.appendChild(el("button", {
               id: "tab-" + tab.id,
               type: "button",
               role: "tab",
@@ -1827,12 +1184,11 @@
               "aria-selected": isSelected ? "true" : "false",
               "aria-controls": "panel-" + tab.id,
               tabindex: isSelected ? "0" : "-1",
-              onClick: function () { setTab(tab.id); }
+              click: function () { setTab(tab.id); }
             }, [
               tab.label,
               cnt !== null ? el("span", { className: "tab-count", textContent: String(cnt) }) : null
-            ]);
-            nav.appendChild(btn);
+            ]));
           })(PRIMARY_TABS[i]);
         }
       }
@@ -1841,274 +1197,238 @@
         state.activeTab = tabId;
         for (var i = 0; i < PRIMARY_TABS.length; i++) {
           var id = PRIMARY_TABS[i].id;
-          var panel = document.getElementById("panel-" + id);
-          if (panel) panel.classList.toggle("hidden", id !== tabId);
+          var p = document.getElementById("panel-" + id);
+          if (p) p.classList.toggle("hidden", id !== tabId);
         }
         renderPrimaryTabs();
         renderActivePanel();
       }
 
-      function updateHeaderChrome() {
+      function updateChrome() {
         var badge = document.getElementById("runtime-badge");
-        badge.textContent = isLiveBackend ? "Live FastAPI" : "Preview Data";
-        badge.className = isLiveBackend ? "pill pill-success" : "pill pill-accent";
+        badge.textContent = isLiveBackend ? "Live FastAPI" : "No Backend";
+        badge.className = isLiveBackend ? "pill pill-success" : "pill pill-warning";
 
         var sub = document.getElementById("brand-subtitle");
-        sub.textContent = state.data.repoName + " · mode: " + state.mode + " · circuit: " + state.data.circuit;
-
-        var banner = document.getElementById("status-banner");
-        banner.classList.toggle("hidden", state.bannerDismissed);
-        document.getElementById("status-banner-text").textContent = state.bannerText;
-      }
-
-      /* =====================================================================
-       * CODE & DIFF RENDERERS (safe textContent lines)
-       * ===================================================================== */
-      function renderCodeBox(text, opts) {
-        var options = opts || {};
-        var lines = String(text || "").split("\n");
-        var query = String(options.search || "").trim().toLowerCase();
-        var box = el("div", {
-          className: "code-box" + (options.wrap ? " wrap-lines" : "") + (options.standalone ? " standalone" : "")
-        });
-        for (var i = 0; i < lines.length; i++) {
-          var raw = lines[i];
-          var cls = "code-line";
-          if (options.isDiff) {
-            if (raw.indexOf("@@") === 0) cls += " diff-hunk";
-            else if (raw.indexOf("+") === 0 && raw.indexOf("+++") !== 0) cls += " diff-add";
-            else if (raw.indexOf("-") === 0 && raw.indexOf("---") !== 0) cls += " diff-del";
-          }
-          if (query && raw.toLowerCase().indexOf(query) !== -1) {
-            cls += " match-line";
-          }
-          box.appendChild(el("div", { className: cls }, [
-            el("span", { className: "line-num", textContent: String(i + 1) }),
-            el("span", { className: "line-content", textContent: raw })
-          ]));
+        if (!isLiveBackend) {
+          sub.textContent = "Standalone file — connect to CopyTwin FastAPI server to run scans";
+        } else if (state.report) {
+          sub.textContent = state.report.repo_name + " · run: " + state.runId + " · mode: " + state.report.mode + " · circuit: " + state.report.circuit_state;
+        } else {
+          sub.textContent = "Idle — select repository and mode, then click Run Scan";
         }
-        return box;
-      }
 
-      function renderSideBySideDiff(unifiedText) {
-        var lines = String(unifiedText || "").split("\n");
-        var left = [];
-        var right = [];
-        for (var i = 0; i < lines.length; i++) {
-          var l = lines[i];
-          if (l.indexOf("---") === 0 || l.indexOf("+++") === 0 || l.indexOf("@@") === 0) {
-            left.push(l);
-            right.push(l);
-          } else if (l.indexOf("-") === 0) {
-            left.push(l);
-          } else if (l.indexOf("+") === 0) {
-            right.push(l);
-          } else {
-            left.push(l);
-            right.push(l);
-          }
+        var btnScan = document.getElementById("btn-scan");
+        btnScan.disabled = !isLiveBackend || state.scanning;
+        if (state.scanning) {
+          btnScan.replaceChildren(el("span", { className: "spinner", "aria-hidden": "true" }), "Scanning…");
+        } else {
+          btnScan.textContent = "Run Scan";
         }
-        return el("div", { className: "sbs-grid" }, [
-          el("div", {}, [
-            el("div", { className: "code-toolbar" }, [el("span", { className: "mono", textContent: "Original (Left)" })]),
-            renderCodeBox(left.join("\n"), { isDiff: true, wrap: state.wrapCode })
-          ]),
-          el("div", {}, [
-            el("div", { className: "code-toolbar" }, [el("span", { className: "mono", textContent: "Twin Variant (Right)" })]),
-            renderCodeBox(right.join("\n"), { isDiff: true, wrap: state.wrapCode })
-          ])
-        ]);
+
+        var btnApprove = document.getElementById("btn-approve");
+        btnApprove.disabled = !isLiveBackend || !state.runId || state.approved || state.approving;
+        if (state.approving) {
+          btnApprove.replaceChildren(el("span", { className: "spinner", "aria-hidden": "true" }), "Approving…");
+        } else {
+          btnApprove.textContent = state.approved ? "Approved" : "Approve Drafts";
+        }
+
+        var btnVerify = document.getElementById("btn-verify");
+        btnVerify.disabled = !isLiveBackend || state.verifying;
+        if (state.verifying) {
+          btnVerify.replaceChildren(el("span", { className: "spinner", "aria-hidden": "true" }), "Verifying…");
+        } else {
+          btnVerify.textContent = "Verify Audit";
+        }
+
+        var errBanner = document.getElementById("error-banner");
+        errBanner.classList.toggle("hidden", !state.errorText);
+        document.getElementById("error-banner-text").textContent = state.errorText;
+
+        var stBanner = document.getElementById("status-banner");
+        stBanner.classList.toggle("hidden", !state.statusText);
+        document.getElementById("status-banner-text").textContent = state.statusText;
       }
 
-      /* =====================================================================
-       * TAB 1: OVERVIEW
-       * ===================================================================== */
+      /* TAB 1: OVERVIEW */
       function renderOverview() {
         var panel = document.getElementById("panel-overview");
-        var d = state.data;
-        var totalCallers = 0;
-        var highCount = 0;
-        for (var i = 0; i < d.clusters.length; i++) {
-          totalCallers += d.clusters[i].callers.length;
-          if (d.clusters[i].risk === "HIGH") highCount++;
+        var r = state.report;
+        var a = state.auditResult || (r && r.audit_chain);
+
+        var auditVal = "—";
+        var auditCls = "val-muted";
+        var auditMeta = "Not checked yet";
+        if (a) {
+          auditVal = a.valid ? "INTACT" : "INVALID";
+          auditCls = a.valid ? "val-success" : "val-danger";
+          auditMeta = (typeof a.entries === "number" ? a.entries + " entries" : "checked") + (a.error ? " · " + a.error : "");
         }
 
-        var kpis = [
-          { label: "Twin Clusters", value: String(d.clusters.length), meta: highCount + " high risk", target: "clusters", cls: "" },
-          { label: "Blast Radius", value: String(totalCallers), meta: "static caller site(s)", target: "clusters", cls: "" },
-          { label: "Secrets Masked", value: String(d.secrets.length), meta: "masked before LLM/export", target: "security", cls: d.secrets.length > 0 ? "val-warning" : "" },
-          { label: "Injection Alerts", value: String(d.injections.length), meta: "contained untrusted", target: "security", cls: d.injections.length > 0 ? "val-danger" : "" },
-          { label: "Dead Code Items", value: String(d.deadCode.length), meta: "dynamic caveat(s) checked", target: "deadcode", cls: "" },
-          { label: "DocTruth Hits", value: String(d.doctruth.length), meta: "README / docstrings", target: "deadcode", cls: "" },
-          { label: "Audit Chain", value: d.auditValid ? "INTACT" : "ERROR", meta: d.auditTotalCount + " entries", target: "audit", cls: d.auditValid ? "val-success" : "val-danger" }
+        var highCount = r ? countHighRiskClusters(r) : 0;
+        var kpis = r ? [
+          { label: "Twin Clusters", value: String(r.twin_clusters_count), meta: highCount + " high risk", cls: "", target: "clusters" },
+          { label: "Blast Radius", value: String(r.blast_radius_total), meta: "static caller site(s)", cls: "", target: "clusters" },
+          { label: "Secrets Masked", value: String(r.secrets_masked_count), meta: "masked locally", cls: r.secrets_masked_count > 0 ? "val-warning" : "", target: "security" },
+          { label: "Injection Alerts", value: String(r.injections_count), meta: "contained untrusted", cls: r.injections_count > 0 ? "val-danger" : "", target: "security" },
+          { label: "Dead Code Items", value: String((r.dead_code || []).length), meta: (r.dynamic_caveats || []).length + " dynamic caveat(s)", cls: "", target: "deadcode" },
+          { label: "DocTruth Hits", value: String((r.doc_refs || []).length), meta: "README / docstrings", cls: "", target: "deadcode" },
+          { label: "Audit Chain", value: auditVal, meta: auditMeta, cls: auditCls, target: "audit" }
+        ] : [
+          { label: "Twin Clusters", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "clusters" },
+          { label: "Blast Radius", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "clusters" },
+          { label: "Secrets Masked", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "security" },
+          { label: "Injection Alerts", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "security" },
+          { label: "Dead Code Items", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "deadcode" },
+          { label: "DocTruth Hits", value: "—", meta: "Run scan to analyze", cls: "val-muted", target: "deadcode" },
+          { label: "Audit Chain", value: auditVal, meta: auditMeta, cls: auditCls, target: "audit" }
         ];
 
-        var kpiGrid = el("div", { className: "kpi-grid" });
-        for (var k = 0; k < kpis.length; k++) {
-          (function (item) {
-            kpiGrid.appendChild(el("button", {
-              type: "button",
-              className: "kpi-card",
-              onClick: function () { setTab(item.target); }
-            }, [
-              el("span", { className: "kpi-label", textContent: item.label }),
-              el("span", { className: "kpi-value " + item.cls, textContent: item.value }),
-              el("span", { className: "kpi-meta", textContent: item.meta })
-            ]));
-          })(kpis[k]);
-        }
+        var kpiGrid = el("div", { className: "kpi-grid" }, kpis.map(function (item) {
+          return el("button", { type: "button", className: "kpi-card", click: function () { setTab(item.target); } }, [
+            el("span", { className: "kpi-label", textContent: item.label }),
+            el("span", { className: "kpi-value " + item.cls, textContent: item.value }),
+            el("span", { className: "kpi-meta", textContent: item.meta })
+          ]);
+        }));
 
-        var primaryCluster = d.clusters[0];
-        var leftCard = el("div", { className: "card card-pad" }, primaryCluster ? [
-          el("div", { className: "div-item-top", style: "margin-bottom:10px" }, [
-            el("h2", { className: "card-title", textContent: primaryCluster.cluster_id + " — " + primaryCluster.clone_types + " (sim " + primaryCluster.similarity.toFixed(2) + ")" }),
-            el("div", { className: "filter-row" }, [
-              el("span", { className: pillClassForRisk(primaryCluster.risk), textContent: "Risk: " + primaryCluster.risk }),
-              el("span", { className: "pill pill-warning", textContent: "Blast: " + primaryCluster.blast_label }),
-              el("span", { className: "pill pill-success", textContent: primaryCluster.verify })
-            ])
-          ]),
-          el("p", { className: "card-subtitle", style: "margin-bottom:12px", textContent: primaryCluster.summary }),
-          el("div", { style: "display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px" }, [
-            el("span", { textContent: "Structural Similarity" }),
-            el("span", { className: "mono", textContent: Math.round(primaryCluster.similarity * 100) + "%" })
-          ]),
-          el("div", { className: "progress-track", style: "margin-bottom:14px" }, [
-            el("div", { className: "progress-fill", style: "width:" + Math.round(primaryCluster.similarity * 100) + "%" })
-          ]),
-          el("button", {
-            type: "button",
-            className: "btn btn-accent",
-            onClick: function () {
-              state.selectedClusterId = primaryCluster.cluster_id;
-              state.activeSubTab = "diffs";
-              setTab("clusters");
-            }
-          }, ["Inspect Cluster & Diffs"])
-        ] : [el("div", { className: "empty-state", textContent: "No twin clusters detected." })]);
-
-        var rStats = d.router[state.routerView] || d.router.mock;
-        var rTotal = Math.max(1, rStats.tier1 + rStats.tier2 + rStats.tier3);
-        var rightCard = el("div", { className: "card card-pad" }, [
-          el("div", { className: "div-item-top" }, [
-            el("div", {}, [
-              el("h2", { className: "card-title", textContent: "Router & Security Snapshot" }),
-              el("p", { className: "card-subtitle", textContent: "Model: " + rStats.model + " · Circuit: " + d.circuit })
-            ]),
-            el("div", { className: "filter-row" }, [
-              el("button", {
-                type: "button",
-                className: "filter-pill" + (state.routerView === "mock" ? " active" : ""),
-                onClick: function () { state.routerView = "mock"; renderOverview(); }
-              }, ["Mock"]),
-              el("button", {
-                type: "button",
-                className: "filter-pill" + (state.routerView === "live" ? " active" : ""),
-                onClick: function () { state.routerView = "live"; renderOverview(); }
-              }, ["Live Gemini"])
-            ])
-          ]),
-          el("div", { className: "segmented-bar" }, [
-            rStats.tier1 > 0 ? el("div", { className: "seg-t1", style: "width:" + ((rStats.tier1 / rTotal) * 100) + "%" }) : null,
-            rStats.tier2 > 0 ? el("div", { className: "seg-t2", style: "width:" + ((rStats.tier2 / rTotal) * 100) + "%" }) : null,
-            rStats.tier3 > 0 ? el("div", { className: "seg-t3", style: "width:" + ((rStats.tier3 / rTotal) * 100) + "%" }) : null
-          ]),
-          el("div", { className: "legend-row", style: "margin-bottom:10px" }, [
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t1" }), "Tier-1 Live: " + rStats.tier1]),
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t2" }), "Tier-2 Cache: " + rStats.tier2]),
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t3" }), "Tier-3 Offline: " + rStats.tier3])
-          ]),
-          el("p", { className: "card-subtitle", style: "margin-bottom:12px", textContent: rStats.note }),
-          el("div", { className: "filter-row" }, [
-            el("button", { type: "button", className: "btn btn-sm", onClick: function () { setTab("files"); } }, ["Open Suggestions"]),
-            el("button", { type: "button", className: "btn btn-sm", onClick: function () { setTab("security"); } }, ["Review Guardrails"])
-          ])
-        ]);
-
-        var wfCard = el("div", { className: "card workflow-bar" }, [
-          el("div", { className: "workflow-steps" }, [
-            el("span", { className: "wf-step" }, [el("span", { className: "wf-num", textContent: "1" }), "Scan & Mask"]),
-            el("span", { className: "wf-arrow", textContent: "→" }),
-            el("span", { className: "wf-step" }, [el("span", { className: "wf-num", textContent: "2" }), "Verify Drafts"]),
-            el("span", { className: "wf-arrow", textContent: "→" }),
-            el("span", { className: "wf-step" }, [el("span", { className: "wf-num" + (d.approved ? "" : " pending"), textContent: "3" }), "Human Approval & Export"])
-          ]),
-          el("div", { className: "filter-row" }, [
-            el("button", { type: "button", className: "btn btn-sm", onClick: function () { setTab("files"); } }, ["Open Suggestions & Files"]),
-            el("button", { type: "button", className: "btn btn-sm btn-accent", onClick: handleDownloadBundle }, ["Download Outputs"])
-          ])
-        ]);
-
-        panel.replaceChildren(kpiGrid, el("div", { className: "two-col" }, [leftCard, rightCard]), wfCard);
-      }
-
-      /* =====================================================================
-       * TAB 2: CLUSTERS & DIFFS (Master-Detail + 5 Nested Pill Sub-Tabs)
-       * ===================================================================== */
-      function getSelectedCluster() {
-        var list = state.data.clusters;
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].cluster_id === state.selectedClusterId) return list[i];
-        }
-        return list[0] || null;
-      }
-
-      function renderClusters() {
-        var panel = document.getElementById("panel-clusters");
-        var filtered = state.data.clusters.filter(function (c) {
-          var matchRisk = state.clusterRiskFilter === "ALL" || c.risk === state.clusterRiskFilter;
-          var q = state.clusterSearch.trim().toLowerCase();
-          var matchQ = !q || c.cluster_id.toLowerCase().indexOf(q) !== -1 || c.proposed_helper.toLowerCase().indexOf(q) !== -1;
-          return matchRisk && matchQ;
-        });
-
-        var sidebar = el("div", { className: "card sidebar-panel" }, [
-          el("input", {
-            type: "search",
-            className: "control-input",
-            placeholder: "Search clusters…",
-            value: state.clusterSearch,
-            "aria-label": "Search twin clusters",
-            onInput: function (e) { state.clusterSearch = e.target.value; renderClusters(); }
-          }),
-          el("div", { className: "filter-row" }, ["ALL", "HIGH", "MEDIUM", "LOW"].map(function (r) {
-            return el("button", {
-              type: "button",
-              className: "filter-pill" + (state.clusterRiskFilter === r ? " active" : ""),
-              onClick: function () { state.clusterRiskFilter = r; renderClusters(); }
-            }, [r === "ALL" ? "All" : r]);
-          })),
-          el("div", { className: "cluster-list" }, filtered.length ? filtered.map(function (c) {
-            var active = c.cluster_id === (getSelectedCluster() && getSelectedCluster().cluster_id);
-            return el("button", {
-              type: "button",
-              className: "cluster-item" + (active ? " active" : ""),
-              onClick: function () { state.selectedClusterId = c.cluster_id; renderClusters(); }
-            }, [
-              el("div", { className: "div-item-top" }, [
-                el("strong", { className: "mono", textContent: c.cluster_id }),
-                el("span", { className: pillClassForRisk(c.risk), textContent: c.risk })
-              ]),
-              el("span", { className: "card-subtitle", textContent: c.clone_types + " · sim " + c.similarity.toFixed(2) + " · " + c.members.length + " members" })
-            ]);
-          }) : [el("div", { className: "empty-state", textContent: "No matching clusters." })])
-        ]);
-
-        var cluster = getSelectedCluster();
-        if (!cluster) {
-          panel.replaceChildren(el("div", { className: "master-detail" }, [sidebar, el("div", { className: "card card-pad" }, [el("div", { className: "empty-state", textContent: "Select a cluster to inspect details." })])]));
+        if (!r) {
+          panel.replaceChildren(
+            kpiGrid,
+            renderIdleCard(
+              "Ready to Scan",
+              "Select a target repository and LLM mode in the header bar, then click Run Scan. No data is preloaded or fetched automatically.",
+              true
+            )
+          );
           return;
         }
+
+        var clusters = Array.isArray(r.clusters) ? r.clusters : [];
+        var leftCard = el("div", { className: "card card-pad" }, [
+          el("h2", { className: "card-title", style: "margin-bottom:10px", textContent: "Detected Twin Clusters (" + clusters.length + ")" }),
+          clusters.length ? el("div", { className: "item-list" }, clusters.map(function (cr, idx) {
+            var c = cr.cluster || {};
+            var t = cr.triage || {};
+            var imp = cr.impact || {};
+            var v = cr.verification || {};
+            var sim = typeof c.min_similarity === "number" ? c.min_similarity : 0;
+            return el("div", { className: "item-card" }, [
+              el("div", { className: "row-between" }, [
+                el("strong", { className: "mono", textContent: (c.cluster_id || ("CLUSTER_" + (idx + 1))) + " — " + (Array.isArray(c.clone_types) ? c.clone_types.join("/") : "clone") }),
+                el("div", { className: "chip-row" }, [
+                  el("span", { className: riskPillClass(t.risk_level), textContent: "Risk: " + (t.risk_level || "UNKNOWN") }),
+                  el("span", { className: "pill pill-warning", textContent: "Callers: " + (imp.blast_radius_count || 0) }),
+                  el("span", { className: verifyPillClass(v.status), textContent: String(v.status || "—") })
+                ])
+              ]),
+              el("div", { className: "row-between", style: "font-size:12px" }, [
+                el("span", { textContent: (c.members ? c.members.length : 0) + " member(s) · min similarity" }),
+                el("span", { className: "mono", textContent: Math.round(sim * 100) + "%" })
+              ]),
+              el("div", { className: "progress-track" }, [
+                el("div", { className: "progress-fill", style: "width:" + Math.max(0, Math.min(100, Math.round(sim * 100))) + "%" })
+              ]),
+              el("div", {}, [
+                el("button", {
+                  type: "button",
+                  className: "btn btn-sm btn-accent",
+                  click: function () { state.selectedClusterIdx = idx; state.activeSubTab = "diffs"; setTab("clusters"); }
+                }, ["Inspect Cluster & Diffs"])
+              ])
+            ]);
+          })) : el("div", { className: "empty-state", textContent: "No duplicate function clusters met the similarity threshold." })
+        ]);
+
+        var ts = r.tier_stats || {};
+        var t1 = Number(ts.tier1_live) || 0;
+        var t2 = Number(ts.tier2_cache) || 0;
+        var t3 = Number(ts.tier3_fallback) || 0;
+        var total = Math.max(1, t1 + t2 + t3);
+
+        var rightCard = el("div", { className: "card card-pad" }, [
+          el("h2", { className: "card-title", textContent: "Router & Security Snapshot" }),
+          el("p", { className: "card-subtitle", textContent: "Mode: " + r.mode + " · Circuit: " + r.circuit_state + " · Files scanned: " + r.files_scanned }),
+          el("div", { className: "segmented-bar" }, [
+            t1 > 0 ? el("div", { className: "seg-t1", style: "width:" + ((t1 / total) * 100) + "%" }) : null,
+            t2 > 0 ? el("div", { className: "seg-t2", style: "width:" + ((t2 / total) * 100) + "%" }) : null,
+            t3 > 0 ? el("div", { className: "seg-t3", style: "width:" + ((t3 / total) * 100) + "%" }) : null
+          ]),
+          el("div", { className: "legend-row", style: "margin-bottom:14px" }, [
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t1" }), "Tier-1 Live: " + t1]),
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t2" }), "Tier-2 Cache: " + t2]),
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t3" }), "Tier-3 Offline: " + t3])
+          ]),
+          el("div", { className: "chip-row" }, [
+            el("button", { type: "button", className: "btn btn-sm", click: function () { setTab("files"); } }, ["Open Suggestions & Files"]),
+            el("button", { type: "button", className: "btn btn-sm", click: function () { setTab("security"); } }, ["Review Guardrails"])
+          ])
+        ]);
+
+        var wfCard = el("div", { className: "card workflow-bar section-gap" }, [
+          el("div", { className: "workflow-steps" }, [
+            el("span", { className: "wf-step" }, [el("span", { className: "wf-num done", textContent: "1" }), "Scan & Mask"]),
+            el("span", { textContent: "→" }),
+            el("span", { className: "wf-step" }, [el("span", { className: "wf-num done", textContent: "2" }), "Verify Drafts"]),
+            el("span", { textContent: "→" }),
+            el("span", { className: "wf-step" }, [el("span", { className: "wf-num" + (state.approved ? " done" : ""), textContent: "3" }), "Human Approval & Export"])
+          ]),
+          el("div", { className: "chip-row" }, [
+            el("button", { type: "button", className: "btn btn-sm", disabled: !canAccessDemoOutputs(), click: handleOpenReport }, ["Open HTML Report"]),
+            el("button", { type: "button", className: "btn btn-sm btn-accent", disabled: !canAccessDemoOutputs(), click: handleDownloadZip }, ["Download ZIP"])
+          ])
+        ]);
+
+        var summaryDetails = r.summary_card ? el("div", { className: "card card-pad" }, [
+          el("details", {}, [
+            el("summary", { textContent: "Deterministic Summary Card (Python-generated)" }),
+            el("div", { style: "margin-top:10px" }, [renderCodeBox(r.summary_card, { standalone: true, wrap: true })])
+          ])
+        ]) : null;
+
+        panel.replaceChildren(kpiGrid, el("div", { className: "two-col" }, [leftCard, rightCard]), wfCard, summaryDetails);
+      }
+
+      /* TAB 2: CLUSTERS & DIFFS */
+      function renderClusters() {
+        var panel = document.getElementById("panel-clusters");
+        if (!state.report) {
+          panel.replaceChildren(renderIdleCard("No Scan Results Yet", "Run a scan to detect duplicate clusters, behavioral divergences, blast radius callers, and refactor drafts.", true));
+          return;
+        }
+        var clusters = Array.isArray(state.report.clusters) ? state.report.clusters : [];
+        if (clusters.length === 0) {
+          panel.replaceChildren(el("div", { className: "empty-state", textContent: "No duplicate function clusters met the similarity threshold in " + state.report.repo_name + "." }));
+          return;
+        }
+        if (state.selectedClusterIdx >= clusters.length) state.selectedClusterIdx = 0;
+        var cr = clusters[state.selectedClusterIdx];
+        var c = cr.cluster || {};
+        var t = cr.triage || {};
+        var imp = cr.impact || {};
+        var draft = cr.draft || {};
+        var ver = cr.verification || {};
+        var tiers = Array.isArray(cr.tiers_used) ? cr.tiers_used : [];
+
+        var selectorRow = clusters.length > 1 ? el("div", { className: "chip-row section-gap" }, clusters.map(function (item, idx) {
+          var id = (item.cluster && item.cluster.cluster_id) || ("CLUSTER_" + (idx + 1));
+          return el("button", {
+            type: "button",
+            className: "btn btn-sm" + (idx === state.selectedClusterIdx ? " btn-accent" : ""),
+            click: function () { state.selectedClusterIdx = idx; renderClusters(); }
+          }, [id]);
+        })) : null;
 
         var subTabsDef = [
           { id: "diffs", label: "Overview & Diffs" },
           { id: "callers", label: "Callers (BlastCheck)" },
           { id: "helper", label: "Helper Draft" },
           { id: "tests", label: "EdgeHunt Tests" },
-          { id: "doctruth", label: "DocTruth Updates" }
+          { id: "doctruth", label: "DocTruth & Verifier" }
         ];
 
-        var subTabBar = el("div", { className: "sub-tabs", role: "tablist", "aria-label": "Cluster detail sections" }, subTabsDef.map(function (st) {
+        var subTabBar = el("div", { className: "sub-tabs", role: "tablist" }, subTabsDef.map(function (st) {
           var sel = state.activeSubTab === st.id;
           return el("button", {
             type: "button",
@@ -2116,525 +1436,383 @@
             className: "sub-tab",
             "aria-selected": sel ? "true" : "false",
             tabindex: sel ? "0" : "-1",
-            onClick: function () { state.activeSubTab = st.id; renderClusters(); }
+            click: function () { state.activeSubTab = st.id; renderClusters(); }
           }, [st.label]);
         }));
-        attachTabKeyboard(subTabBar, function (btn) { btn.click(); });
+        attachTabKeyboard(subTabBar);
 
-        var detailBody = el("div", { className: "card-pad" });
+        var body = el("div", { className: "card-pad" });
         if (state.activeSubTab === "diffs") {
-          detailBody.appendChild(el("div", { className: "section-label", textContent: "Duplicate Members" }));
-          detailBody.appendChild(el("div", { className: "table-wrap section-gap" }, [
+          var members = Array.isArray(c.members) ? c.members : [];
+          body.appendChild(el("div", { className: "section-label", textContent: "Duplicate Members (" + members.length + ")" }));
+          body.appendChild(members.length ? el("div", { className: "table-wrap section-gap" }, [
             el("table", {}, [
               el("thead", {}, [el("tr", {}, ["Function", "File", "Lines", "Args"].map(function (h) { return el("th", { textContent: h }); }))]),
-              el("tbody", {}, cluster.members.map(function (m) {
+              el("tbody", {}, members.map(function (m) {
+                var ln = (m.lineno || "?") + (m.end_lineno ? "–" + m.end_lineno : "");
                 return el("tr", {}, [
-                  el("td", { className: "mono", textContent: m.func }),
-                  el("td", { className: "mono", textContent: m.file }),
-                  el("td", { className: "mono", textContent: m.lines }),
-                  el("td", { className: "mono", textContent: m.args })
+                  el("td", { className: "mono", textContent: String(m.name || "—") }),
+                  el("td", { className: "mono", textContent: String(m.file_path || "—") }),
+                  el("td", { className: "mono", textContent: ln }),
+                  el("td", { className: "mono", textContent: Array.isArray(m.args) ? m.args.join(", ") : formatValue(m.args) })
                 ]);
               }))
             ])
-          ]));
+          ]) : el("div", { className: "empty-state section-gap", textContent: "No member metadata returned." }));
 
-          detailBody.appendChild(el("div", { className: "div-item-top", style: "margin-bottom:8px" }, [
-            el("div", { className: "section-label", style: "margin:0", textContent: "Behavioral Divergences (" + cluster.divergences.length + ")" }),
-            el("div", { className: "filter-row" }, ["ALL", "Flipped Operator", "Broad Except", "Missing Guard", "Altered Return"].map(function (cat) {
-              return el("button", {
-                type: "button",
-                className: "filter-pill" + (state.divCategoryFilter === cat ? " active" : ""),
-                onClick: function () { state.divCategoryFilter = cat; renderClusters(); }
-              }, [cat === "ALL" ? "All" : cat]);
-            }))
-          ]));
-
-          var divs = cluster.divergences.filter(function (dv) {
-            return state.divCategoryFilter === "ALL" || dv.category === state.divCategoryFilter;
-          });
-          detailBody.appendChild(el("div", { className: "div-list section-gap" }, divs.length ? divs.map(function (dv) {
-            return el("div", { className: "div-item" }, [
-              el("div", { className: "div-item-top" }, [
-                el("span", { className: "pill", textContent: dv.category }),
-                el("span", { className: pillClassForRisk(dv.severity), textContent: dv.severity })
-              ]),
-              el("div", { className: "div-text", textContent: dv.text })
-            ]);
-          }) : [el("div", { className: "empty-state", textContent: "No divergences in this category." })]));
-
-          detailBody.appendChild(el("div", { className: "code-toolbar" }, [
-            el("span", { className: "mono", textContent: "Behavioral Diff Preview" }),
-            el("div", { className: "filter-row" }, [
-              el("button", {
-                type: "button",
-                className: "filter-pill" + (state.diffMode === "unified" ? " active" : ""),
-                onClick: function () { state.diffMode = "unified"; renderClusters(); }
-              }, ["Unified"]),
-              el("button", {
-                type: "button",
-                className: "filter-pill" + (state.diffMode === "sbs" ? " active" : ""),
-                onClick: function () { state.diffMode = "sbs"; renderClusters(); }
-              }, ["Side-by-Side"])
-            ])
-          ]));
-          detailBody.appendChild(state.diffMode === "unified"
-            ? renderCodeBox(cluster.unified_diff, { isDiff: true, wrap: state.wrapCode })
-            : el("div", { style: "margin-top:10px" }, [renderSideBySideDiff(cluster.unified_diff)])
-          );
-        } else if (state.activeSubTab === "callers") {
-          var checkedCount = 0;
-          cluster.callers.forEach(function (c) {
-            if (state.checkedCallers[cluster.cluster_id + ":" + c.caller]) checkedCount++;
-          });
-          detailBody.appendChild(el("div", { className: "div-item-top section-gap" }, [
-            el("div", { className: "section-label", style: "margin:0", textContent: "Static Caller Sites (BlastCheck)" }),
-            el("span", { className: "pill pill-accent", textContent: checkedCount + " / " + cluster.callers.length + " reviewed" })
-          ]));
-          if (cluster.callers.length === 0) {
-            detailBody.appendChild(el("div", { className: "empty-state", textContent: "No static callers detected in this repository." }));
+          var diffs = Array.isArray(c.diffs) ? c.diffs : [];
+          body.appendChild(el("div", { className: "section-label", textContent: "Behavioral Diffs (" + diffs.length + ")" }));
+          if (!diffs.length) {
+            body.appendChild(el("div", { className: "empty-state", textContent: "No pairwise diffs reported." }));
           } else {
-            detailBody.appendChild(el("div", { className: "table-wrap section-gap" }, [
-              el("table", {}, [
-                el("thead", {}, [el("tr", {}, ["Caller", "File", "Line", "Invokes", "Risk", "Notes"].map(function (h) { return el("th", { textContent: h }); }))]),
-                el("tbody", {}, cluster.callers.map(function (c) {
-                  return el("tr", {}, [
-                    el("td", { className: "mono", textContent: c.caller }),
-                    el("td", { className: "mono", textContent: c.file }),
-                    el("td", { className: "mono", textContent: String(c.line) }),
-                    el("td", { className: "mono", textContent: c.target }),
-                    el("td", {}, [el("span", { className: pillClassForRisk(c.risk), textContent: c.risk })]),
-                    el("td", { textContent: c.note })
-                  ]);
-                }))
-              ])
-            ]));
-            detailBody.appendChild(el("div", { className: "section-label", textContent: "Migration Checklist" }));
-            detailBody.appendChild(el("div", { className: "div-list" }, cluster.callers.map(function (c) {
-              var key = cluster.cluster_id + ":" + c.caller;
-              return el("label", { className: "checklist-item" }, [
-                el("input", {
-                  type: "checkbox",
-                  checked: Boolean(state.checkedCallers[key]),
-                  onChange: function (e) { state.checkedCallers[key] = e.target.checked; renderClusters(); }
-                }),
-                el("span", {}, [
-                  el("strong", { className: "mono", textContent: c.file + ":" + c.caller }),
-                  " — verify signature & edge-case behavior against ",
-                  el("code", { className: "mono", textContent: cluster.proposed_helper })
-                ])
-              ]);
-            })));
+            diffs.forEach(function (d) {
+              var divItems = [];
+              ["flipped_operators", "missing_checks", "altered_returns", "broad_excepts"].forEach(function (k) {
+                var arr = Array.isArray(d[k]) ? d[k] : [];
+                arr.forEach(function (entry) {
+                  divItems.push(el("div", { className: "item-card" }, [
+                    el("span", { className: "pill pill-warning", style: "width:fit-content", textContent: k }),
+                    el("div", { className: "mono", style: "font-size:12px", textContent: formatValue(entry) })
+                  ]));
+                });
+              });
+              body.appendChild(el("div", { className: "section-gap" }, [
+                el("div", { className: "code-toolbar" }, [
+                  el("span", { className: "mono", textContent: (d.twin_a_id || "A") + " vs " + (d.twin_b_id || "B") }),
+                  el("button", { type: "button", className: "btn btn-sm", click: function () { state.wrapCode = !state.wrapCode; renderClusters(); } }, [state.wrapCode ? "Unwrap" : "Wrap"])
+                ]),
+                d.unified_diff ? renderCodeBox(d.unified_diff, { isDiff: true, wrap: state.wrapCode }) : el("div", { className: "card-pad", textContent: "No unified diff text." }),
+                divItems.length ? el("div", { className: "item-list", style: "margin-top:8px" }, divItems) : null
+              ]));
+            });
+          }
+        } else if (state.activeSubTab === "callers") {
+          var callers = Array.isArray(imp.callers) ? imp.callers : [];
+          body.appendChild(el("div", { className: "section-label", textContent: "Static Caller Sites (" + callers.length + ")" }));
+          body.appendChild(callers.length ? el("div", { className: "item-list section-gap" }, callers.map(function (cl) {
+            return el("div", { className: "item-card" }, [
+              el("div", { className: "mono", style: "font-size:12px", textContent: formatValue(cl) })
+            ]);
+          })) : el("div", { className: "empty-state section-gap", textContent: "No static callers detected." }));
+          var impExtra = extraFieldsText(imp, ["callers"]);
+          if (impExtra) {
+            body.appendChild(el("div", { className: "section-label", textContent: "Impact Metadata" }));
+            body.appendChild(el("pre", { className: "detail-box", textContent: impExtra }));
           }
         } else if (state.activeSubTab === "helper") {
-          detailBody.appendChild(buildDraftViewer("suggested_helper.py.txt", cluster.helper_code));
+          var hCode = pick(draft, ["helper_code", "code", "unified_helper", "proposed_code"], "");
+          var rationale = pick(draft, ["rationale", "summary", "notes"], "");
+          body.appendChild(el("div", { className: "row-between section-gap" }, [
+            el("strong", { className: "mono", textContent: "Proposed helper: " + (draft.helper_name || "—") }),
+            hCode ? el("div", { className: "chip-row" }, [
+              el("button", { type: "button", className: "btn btn-sm", click: function () { state.wrapCode = !state.wrapCode; renderClusters(); } }, [state.wrapCode ? "Unwrap" : "Wrap"]),
+              el("button", { type: "button", className: "btn btn-sm btn-accent", click: function () { copyText(String(hCode), "helper code"); } }, ["Copy Code"])
+            ]) : null
+          ]));
+          body.appendChild(hCode ? renderCodeBox(hCode, { standalone: true, wrap: state.wrapCode }) : el("div", { className: "empty-state", textContent: "No helper code field present." }));
+          if (rationale) {
+            body.appendChild(el("div", { className: "section-label", textContent: "Rationale" }));
+            body.appendChild(el("pre", { className: "detail-box", textContent: String(rationale) }));
+          }
+          var dExtra = extraFieldsText(draft, ["helper_name", "helper_code", "code", "unified_helper", "proposed_code", "tests_code", "test_code", "unittest_code", "tests", "rationale", "summary", "notes", "doc_updates", "doctruth_updates"]);
+          if (dExtra) {
+            body.appendChild(el("div", { className: "section-label", textContent: "Additional Draft Fields" }));
+            body.appendChild(el("pre", { className: "detail-box", textContent: dExtra }));
+          }
         } else if (state.activeSubTab === "tests") {
-          detailBody.appendChild(el("div", { className: "chip-row" }, cluster.edge_cases.map(function (ec) {
-            return el("span", { className: "pill pill-accent", textContent: ec });
-          })));
-          detailBody.appendChild(buildDraftViewer("suggested_tests.py.txt", cluster.tests_code));
+          var tCode = pick(draft, ["tests_code", "test_code", "unittest_code", "tests"], "");
+          body.appendChild(el("div", { className: "row-between section-gap" }, [
+            el("strong", { textContent: "EdgeHunt Test Draft" }),
+            tCode ? el("button", { type: "button", className: "btn btn-sm btn-accent", click: function () { copyText(String(tCode), "test code"); } }, ["Copy Tests"]) : null
+          ]));
+          body.appendChild(tCode ? renderCodeBox(tCode, { standalone: true, wrap: state.wrapCode }) : el("div", { className: "empty-state", textContent: "No test code field present." }));
         } else if (state.activeSubTab === "doctruth") {
-          detailBody.appendChild(cluster.doctruth_updates.length
-            ? el("div", { className: "div-list" }, cluster.doctruth_updates.map(function (u) {
-                return el("div", { className: "doc-card" }, [
-                  el("div", { className: "div-item-top" }, [
-                    el("strong", { className: "mono", textContent: u.file + ":" + u.line }),
-                    el("button", { type: "button", className: "btn btn-sm", onClick: function () { copyToClipboard(u.recommended, "doc snippet"); } }, ["Copy Snippet"])
-                  ]),
-                  el("div", { className: "card-subtitle", textContent: "Current: " + u.current }),
-                  el("div", { className: "div-text", textContent: "Recommended: " + u.recommended })
-                ]);
-              }))
-            : el("div", { className: "empty-state", textContent: "No DocTruth updates suggested for this cluster." }));
+          var docUpdates = draft.doc_updates || draft.doctruth_updates || [];
+          var issues = Array.isArray(ver.issues) ? ver.issues : [];
+          body.appendChild(el("div", { className: "section-label", textContent: "Verifier Issues (" + issues.length + ")" }));
+          body.appendChild(issues.length ? el("div", { className: "item-list section-gap" }, issues.map(function (iss) {
+            return el("div", { className: "item-card" }, [
+              el("strong", { className: "mono", textContent: "[" + (iss.code || "ISSUE") + "] " + (iss.target || "") }),
+              el("span", { textContent: String(iss.message || formatValue(iss)) })
+            ]);
+          })) : el("div", { className: "empty-state section-gap", textContent: "No verifier issues reported for this cluster." }));
+          body.appendChild(el("div", { className: "section-label", textContent: "DocTruth Updates" }));
+          body.appendChild(Array.isArray(docUpdates) && docUpdates.length
+            ? el("div", { className: "item-list" }, docUpdates.map(function (u) { return el("div", { className: "item-card mono", style: "font-size:12px", textContent: formatValue(u) }); }))
+            : el("div", { className: "empty-state", textContent: "No cluster-specific DocTruth updates provided." }));
         }
 
-        var detailCard = el("div", { className: "card" }, [
-          el("div", { className: "card-header" }, [
-            el("div", {}, [
-              el("h2", { className: "card-title", textContent: cluster.cluster_id + " — " + cluster.clone_types + " (sim " + cluster.similarity.toFixed(2) + ")" }),
-              el("p", { className: "card-subtitle", textContent: cluster.summary })
+        var triageExtra = extraFieldsText(t, ["risk_level"]);
+        panel.replaceChildren(
+          selectorRow,
+          el("div", { className: "card" }, [
+            el("div", { className: "card-header" }, [
+              el("div", {}, [
+                el("h2", { className: "card-title mono", textContent: (c.cluster_id || "CLUSTER") + " — " + (Array.isArray(c.clone_types) ? c.clone_types.join("/") : "clone") }),
+                el("p", { className: "card-subtitle", textContent: "Proposed helper: " + (draft.helper_name || "—") + (tiers.length ? " · Tiers: " + tiers.join(", ") : "") })
+              ]),
+              el("div", { className: "chip-row" }, [
+                el("span", { className: riskPillClass(t.risk_level), textContent: "Risk: " + (t.risk_level || "UNKNOWN") }),
+                el("span", { className: "pill pill-warning", textContent: "Blast: " + (imp.blast_radius_count || 0) }),
+                el("span", { className: verifyPillClass(ver.status), textContent: String(ver.status || "—") })
+              ])
             ]),
-            el("div", { className: "filter-row" }, [
-              el("span", { className: pillClassForRisk(cluster.risk), textContent: "Risk: " + cluster.risk }),
-              el("span", { className: "pill pill-warning", textContent: "Blast: " + cluster.blast_label }),
-              el("span", { className: "pill pill-success", textContent: cluster.verify }),
-              !isLiveBackend ? el("span", { className: "pill", textContent: "Illustrative Preview" }) : null
-            ])
-          ]),
-          subTabBar,
-          detailBody
-        ]);
-
-        panel.replaceChildren(el("div", { className: "master-detail" }, [sidebar, detailCard]));
+            triageExtra ? el("div", { className: "card-pad", style: "border-bottom:1px solid var(--border);padding-top:10px;padding-bottom:10px" }, [
+              el("pre", { className: "detail-box", textContent: triageExtra })
+            ]) : null,
+            subTabBar,
+            body
+          ])
+        );
       }
 
-      function buildDraftViewer(filename, codeText) {
-        return el("div", {}, [
-          el("div", { className: "code-toolbar" }, [
-            el("span", { className: "mono", textContent: filename }),
-            el("div", { className: "filter-row" }, [
-              el("button", {
-                type: "button",
-                className: "btn btn-sm",
-                onClick: function () { state.wrapCode = !state.wrapCode; renderActivePanel(); }
-              }, [state.wrapCode ? "Unwrap Lines" : "Wrap Lines"]),
-              el("button", { type: "button", className: "btn btn-sm", onClick: function () { copyToClipboard(codeText, filename); } }, ["Copy Code"]),
-              el("button", { type: "button", className: "btn btn-sm btn-accent", onClick: function () { downloadBlob(filename, codeText, "text/plain;charset=utf-8"); } }, ["Download .py.txt"])
-            ])
-          ]),
-          renderCodeBox(codeText, { wrap: state.wrapCode })
-        ]);
-      }
-
-      /* =====================================================================
-       * TAB 3: SUGGESTIONS & FILES (Split Explorer + Safe Preview)
-       * ===================================================================== */
-      function getFileContent(name) {
-        if (name === "audit.jsonl") {
-          return state.data.auditEntries.map(function (e) { return JSON.stringify(e); }).join("\n");
-        }
-        return state.data.files[name] || "";
-      }
-
+      /* TAB 3: SUGGESTIONS & FILES */
       function renderFiles() {
         var panel = document.getElementById("panel-files");
-        var names = Object.keys(state.data.files).concat(["audit.jsonl"]);
-        if (names.indexOf(state.selectedFile) === -1) state.selectedFile = names[0];
+        if (!state.report) {
+          panel.replaceChildren(renderIdleCard("No Artifacts Yet", "Run a scan to inspect in-memory drafts, and click Approve Drafts to write files to suggestions/ and unlock exports.", true));
+          return;
+        }
+        var artifacts = buildArtifacts(state.report);
+        if (!artifacts.some(function (a) { return a.name === state.selectedArtifact; })) {
+          state.selectedArtifact = artifacts[0] ? artifacts[0].name : "";
+        }
+        var active = artifacts.find(function (a) { return a.name === state.selectedArtifact; }) || artifacts[0];
 
-        var content = getFileContent(state.selectedFile);
-        var lineCount = content ? content.split("\n").length : 0;
+        var topBar = el("div", { className: "card card-pad section-gap row-between" }, [
+          el("div", {}, [
+            el("strong", { textContent: state.approved ? "Approved & Written to suggestions/" : "Draft-Only Preview (awaiting human approval)" }),
+            el("p", { className: "card-subtitle", textContent: state.approved && state.written.length ? "Written: " + state.written.join(", ") : "Click Approve Drafts in the header to persist outputs to disk." })
+          ]),
+          el("div", { className: "chip-row" }, [
+            el("button", { type: "button", className: "btn btn-sm", disabled: !canAccessDemoOutputs(), click: handleOpenReport }, ["Open HTML Report"]),
+            el("button", { type: "button", className: "btn btn-sm btn-accent", disabled: !canAccessDemoOutputs(), click: handleDownloadZip }, ["Download Outputs ZIP"])
+          ])
+        ]);
 
         var sidebar = el("div", { className: "card sidebar-panel" }, [
-          el("div", { className: "section-label", style: "margin-top:0", textContent: "Generated Artifacts" }),
-          el("div", { className: "cluster-list" }, names.map(function (nm) {
-            var active = state.selectedFile === nm;
-            var sz = getFileContent(nm).length;
+          el("div", { className: "section-label", style: "margin-top:0", textContent: "In-Memory Artifacts" }),
+          el("div", { className: "item-list" }, artifacts.map(function (a) {
             return el("button", {
               type: "button",
-              className: "file-item" + (active ? " active" : ""),
-              onClick: function () { state.selectedFile = nm; renderFiles(); }
+              className: "selectable-item" + (active && a.name === active.name ? " active" : ""),
+              click: function () { state.selectedArtifact = a.name; renderFiles(); }
             }, [
-              el("strong", { className: "mono", style: "font-size:12px", textContent: nm }),
-              el("span", { className: "card-subtitle", textContent: sz + " bytes · draft-only" })
+              el("strong", { className: "mono", style: "font-size:12px", textContent: a.name }),
+              el("span", { className: "card-subtitle", textContent: a.content.length + " chars" })
             ]);
-          })),
-          el("div", { className: "filter-row", style: "margin-top:8px" }, [
-            el("button", { type: "button", className: "btn btn-sm", style: "width:100%", onClick: handleOpenLiveReport }, ["Open Live HTML Report"]),
-            el("button", { type: "button", className: "btn btn-sm btn-accent", style: "width:100%", onClick: handleDownloadBundle }, [isLiveBackend ? "Download All (.zip)" : "Download All (Bundle)"])
-          ])
+          }))
         ]);
 
-        var toolbarRight = el("div", { className: "filter-row" }, [
-          el("input", {
-            type: "search",
-            className: "control-input",
-            style: "height:28px;width:160px;font-size:12px",
-            placeholder: "Highlight text…",
-            value: state.fileSearch,
-            "aria-label": "Search inside file",
-            onInput: function (e) { state.fileSearch = e.target.value; renderFiles(); }
-          }),
-          state.selectedFile.indexOf(".html") !== -1 ? el("button", {
-            type: "button",
-            className: "btn btn-sm",
-            onClick: function () { state.htmlViewMode = state.htmlViewMode === "summary" ? "raw" : "summary"; renderFiles(); }
-          }, [state.htmlViewMode === "summary" ? "Raw HTML Text" : "Safe Outline"]) : null,
-          el("button", {
-            type: "button",
-            className: "btn btn-sm",
-            onClick: function () { state.wrapCode = !state.wrapCode; renderFiles(); }
-          }, [state.wrapCode ? "Unwrap" : "Wrap"]),
-          el("button", { type: "button", className: "btn btn-sm", onClick: function () { copyToClipboard(content, state.selectedFile); } }, ["Copy File"]),
-          el("button", { type: "button", className: "btn btn-sm btn-accent", onClick: function () { downloadBlob(state.selectedFile.split("/").pop(), content, "text/plain;charset=utf-8"); } }, ["Download"])
-        ]);
-
-        var previewBody;
-        if (state.selectedFile.indexOf(".html") !== -1 && state.htmlViewMode === "summary") {
-          previewBody = el("div", { className: "card-pad" }, [
-            el("div", { className: "doc-card" }, [
-              el("strong", { textContent: "Safe Outline Preview (CSP-compliant; no frame embedding)" }),
-              el("p", { className: "card-subtitle", textContent: "Repository: " + state.data.repoName + " | Mode: " + state.mode + " | Circuit: " + state.data.circuit }),
-              el("p", { className: "card-subtitle", textContent: "Twin Clusters: " + state.data.clusters.length + " | Secrets Masked: " + state.data.secrets.length + " | Injection Alerts: " + state.data.injections.length + " | Dead Code: " + state.data.deadCode.length + " | DocTruth: " + state.data.doctruth.length }),
-              el("p", { className: "card-subtitle", textContent: "Toggle 'Raw HTML Text' above to inspect the raw markup, or click 'Open Live HTML Report' when connected to FastAPI." })
-            ])
-          ]);
-        } else {
-          previewBody = renderCodeBox(content, { wrap: state.wrapCode, search: state.fileSearch });
-        }
-
-        var viewer = el("div", { className: "card" }, [
+        var viewer = active ? el("div", { className: "card" }, [
           el("div", { className: "card-header" }, [
-            el("div", { className: "filter-row" }, [
-              el("span", { className: "mono", style: "font-weight:600", textContent: state.selectedFile }),
-              !isLiveBackend ? el("span", { className: "pill", textContent: "Illustrative Preview" }) : null
-            ]),
-            toolbarRight
+            el("span", { className: "mono", style: "font-weight:600", textContent: active.name }),
+            el("div", { className: "chip-row" }, [
+              el("input", {
+                type: "search",
+                className: "control-input",
+                style: "height:28px;width:150px;font-size:12px",
+                placeholder: "Highlight…",
+                value: state.artifactSearch,
+                input: function (e) { state.artifactSearch = e.target.value; renderFiles(); }
+              }),
+              el("button", { type: "button", className: "btn btn-sm", click: function () { state.wrapCode = !state.wrapCode; renderFiles(); } }, [state.wrapCode ? "Unwrap" : "Wrap"]),
+              el("button", { type: "button", className: "btn btn-sm", click: function () { copyText(active.content, active.name); } }, ["Copy"]),
+              el("button", { type: "button", className: "btn btn-sm btn-accent", click: function () { downloadBlob(active.name, active.content, active.mime); } }, ["Download"])
+            ])
           ]),
-          previewBody,
-          el("div", { className: "file-footer" }, [
-            el("span", { className: "mono", textContent: lineCount + " lines · " + content.length + " chars · UTF-8" }),
-            el("span", { textContent: "draft-only; source untouched" })
-          ])
-        ]);
+          renderCodeBox(active.content, { wrap: state.wrapCode, search: state.artifactSearch })
+        ]) : el("div", { className: "empty-state", textContent: "No artifacts available." });
 
-        panel.replaceChildren(el("div", { className: "master-detail" }, [sidebar, viewer]));
+        panel.replaceChildren(topBar, el("div", { className: "master-detail" }, [sidebar, viewer]));
       }
 
-      /* =====================================================================
-       * TAB 4: SECURITY & GUARDRAILS
-       * ===================================================================== */
+      /* TAB 4: SECURITY & GUARDRAILS */
       function renderSecurity() {
         var panel = document.getElementById("panel-security");
-        var d = state.data;
-        var guardCards = el("div", { className: "guard-grid" }, [
-          { title: "Path Jail (Ingress)", desc: "Resolves symlinks and restricts scans strictly inside ALLOWED_REPO_ROOT." },
-          { title: "Local Regex Secret Masker", desc: "Redacts keys & tokens locally before any LLM call or draft export." },
-          { title: "AST Unsafe Call Banlist", desc: "Statically blocks disguised eval/exec/os.system/subprocess chains." },
-          { title: "HMAC-SHA256 Envelopes", desc: "Validates agent envelopes and chains audit.jsonl entries via SHA-256." }
-        ].map(function (g) {
-          return el("div", { className: "card card-pad" }, [
-            el("div", { className: "div-item-top", style: "margin-bottom:4px" }, [
-              el("strong", { textContent: g.title }),
-              el("span", { className: "pill pill-success", textContent: "Active" })
-            ]),
-            el("p", { className: "card-subtitle", textContent: g.desc })
-          ]);
-        }));
-
-        var skippedBlock = null;
-        if (d.skippedFiles && d.skippedFiles.length > 0) {
-          skippedBlock = el("div", { className: "card card-pad section-gap" }, [
-            el("h3", { className: "card-title", style: "margin-bottom:8px", textContent: "Ingress-Blocked / Skipped Files (" + d.skippedFiles.length + ")" }),
-            el("div", { className: "table-wrap" }, [
-              el("table", {}, [
-                el("thead", {}, [el("tr", {}, ["File", "Reason"].map(function (h) { return el("th", { textContent: h }); }))]),
-                el("tbody", {}, d.skippedFiles.map(function (sf) {
-                  return el("tr", {}, [
-                    el("td", { className: "mono", textContent: sf.file }),
-                    el("td", { textContent: sf.reason })
-                  ]);
-                }))
-              ])
-            ])
-          ]);
+        if (!state.report) {
+          panel.replaceChildren(renderIdleCard("No Security Telemetry Yet", "Run a scan to inspect ingress-skipped files, locally masked secrets, prompt-injection alerts, and verifier issues.", true));
+          return;
         }
-
-        var secretsCard = el("div", { className: "card card-pad section-gap" }, [
-          el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Secrets Masked (" + d.secrets.length + ")" }),
-          d.secrets.length ? el("div", { className: "table-wrap" }, [
-            el("table", {}, [
-              el("thead", {}, [el("tr", {}, ["Rule Type", "File", "Line", "Placeholder", "Status"].map(function (h) { return el("th", { textContent: h }); }))]),
-              el("tbody", {}, d.secrets.map(function (s) {
-                return el("tr", {}, [
-                  el("td", { className: "mono", textContent: s.rule }),
-                  el("td", { className: "mono", textContent: s.file }),
-                  el("td", { className: "mono", textContent: String(s.line) }),
-                  el("td", { className: "mono", textContent: s.placeholder }),
-                  el("td", {}, [el("span", { className: "pill pill-warning", textContent: s.status })])
-                ]);
-              }))
-            ])
-          ]) : el("div", { className: "empty-state", textContent: "No secret patterns triggered in this repository." })
-        ]);
-
-        var injCard = el("div", { className: "card card-pad section-gap" }, [
-          el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Prompt-Injection Alerts (" + d.injections.length + ")" }),
-          d.injections.length ? el("div", { className: "table-wrap" }, [
-            el("table", {}, [
-              el("thead", {}, [el("tr", {}, ["Severity", "Source", "Line", "Detected Pattern", "Containment Action"].map(function (h) { return el("th", { textContent: h }); }))]),
-              el("tbody", {}, d.injections.map(function (inj) {
-                return el("tr", {}, [
-                  el("td", {}, [el("span", { className: pillClassForRisk(inj.severity), textContent: inj.severity })]),
-                  el("td", { className: "mono", textContent: inj.source }),
-                  el("td", { className: "mono", textContent: String(inj.line) }),
-                  el("td", { textContent: inj.pattern }),
-                  el("td", {}, [el("span", { className: "pill pill-danger", textContent: inj.action })])
-                ]);
-              }))
-            ])
-          ]) : el("div", { className: "empty-state", textContent: "No prompt-injection alerts detected." })
-        ]);
-
-        var note = el("div", { className: "card card-pad" }, [
-          el("span", { className: "pill pill-success", style: "margin-right:8px", textContent: "Read-Only Guarantee" }),
-          el("span", { className: "card-subtitle", textContent: "Target source files are never modified; draft outputs write only to suggestions/." })
-        ]);
-
-        panel.replaceChildren(guardCards, skippedBlock || el("span", {}), secretsCard, injCard, note);
-      }
-
-      /* =====================================================================
-       * TAB 5: DEAD CODE & DOCTRUTH
-       * ===================================================================== */
-      function renderDeadCode() {
-        var panel = document.getElementById("panel-deadcode");
-        var d = state.data;
-        var filterBar = el("div", { className: "filter-row section-gap" }, ["ALL", "DEAD", "DOC"].map(function (f) {
-          var lbl = f === "ALL" ? "All" : (f === "DEAD" ? "Dead Code (" + d.deadCode.length + ")" : "DocTruth (" + d.doctruth.length + ")");
-          return el("button", {
-            type: "button",
-            className: "filter-pill" + (state.deadDocFilter === f ? " active" : ""),
-            onClick: function () { state.deadDocFilter = f; renderDeadCode(); }
-          }, [lbl]);
-        }));
-
-        var nodes = [filterBar];
-        if (state.deadDocFilter === "ALL" || state.deadDocFilter === "DEAD") {
-          nodes.push(el("div", { className: "card card-pad section-gap" }, [
-            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Dead Code Items (" + d.deadCode.length + ")" }),
-            d.deadCode.length ? el("div", { className: "table-wrap" }, [
-              el("table", {}, [
-                el("thead", {}, [el("tr", {}, ["Symbol", "File", "Line", "Reason", "Review Status"].map(function (h) { return el("th", { textContent: h }); }))]),
-                el("tbody", {}, d.deadCode.map(function (dc) {
-                  return el("tr", {}, [
-                    el("td", { className: "mono", textContent: dc.symbol }),
-                    el("td", { className: "mono", textContent: dc.file }),
-                    el("td", { className: "mono", textContent: String(dc.line) }),
-                    el("td", { textContent: dc.reason }),
-                    el("td", {}, [el("span", { className: dc.status.indexOf("Manual") !== -1 ? "pill pill-warning" : "pill pill-success", textContent: dc.status })])
-                  ]);
-                }))
-              ])
-            ]) : el("div", { className: "empty-state", textContent: "No dead-code candidates detected." })
-          ]));
-        }
-
-        if (state.deadDocFilter === "ALL" || state.deadDocFilter === "DOC") {
-          nodes.push(el("div", { className: "card card-pad" }, [
-            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "DocTruth Hits (" + d.doctruth.length + ")" }),
-            d.doctruth.length ? el("div", { className: "table-wrap" }, [
-              el("table", {}, [
-                el("thead", {}, [el("tr", {}, ["File", "Line", "Symbol", "Reference Snippet"].map(function (h) { return el("th", { textContent: h }); }))]),
-                el("tbody", {}, d.doctruth.map(function (dt) {
-                  return el("tr", {}, [
-                    el("td", { className: "mono", textContent: dt.file }),
-                    el("td", { className: "mono", textContent: String(dt.line) }),
-                    el("td", { className: "mono", textContent: dt.symbol }),
-                    el("td", { textContent: dt.snippet })
-                  ]);
-                }))
-              ])
-            ]) : el("div", { className: "empty-state", textContent: "No DocTruth hits found." })
-          ]));
-        }
-
-        panel.replaceChildren.apply(panel, nodes);
-      }
-
-      /* =====================================================================
-       * TAB 6: AUDIT TRAIL & ROUTER TELEMETRY
-       * ===================================================================== */
-      function renderAudit() {
-        var panel = document.getElementById("panel-audit");
-        var d = state.data;
-        var rStats = d.router[state.routerView] || d.router.mock;
-        var rTotal = Math.max(1, rStats.tier1 + rStats.tier2 + rStats.tier3);
-
-        var routerCard = el("div", { className: "card card-pad section-gap" }, [
-          el("div", { className: "div-item-top" }, [
-            el("div", {}, [
-              el("h3", { className: "card-title", textContent: "LLM Router & Circuit Breaker Telemetry" }),
-              el("p", { className: "card-subtitle", textContent: "Model: " + rStats.model + " · Circuit Breaker: " + d.circuit })
-            ]),
-            el("div", { className: "filter-row" }, [
-              el("button", { type: "button", className: "filter-pill" + (state.routerView === "mock" ? " active" : ""), onClick: function () { state.routerView = "mock"; renderAudit(); } }, ["Mock Run"]),
-              el("button", { type: "button", className: "filter-pill" + (state.routerView === "live" ? " active" : ""), onClick: function () { state.routerView = "live"; renderAudit(); } }, ["Live Gemini Run"])
-            ])
-          ]),
-          el("div", { className: "segmented-bar" }, [
-            rStats.tier1 > 0 ? el("div", { className: "seg-t1", style: "width:" + ((rStats.tier1 / rTotal) * 100) + "%" }) : null,
-            rStats.tier2 > 0 ? el("div", { className: "seg-t2", style: "width:" + ((rStats.tier2 / rTotal) * 100) + "%" }) : null,
-            rStats.tier3 > 0 ? el("div", { className: "seg-t3", style: "width:" + ((rStats.tier3 / rTotal) * 100) + "%" }) : null
-          ]),
-          el("div", { className: "legend-row", style: "margin-bottom:8px" }, [
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t1" }), "Tier-1 Live: " + rStats.tier1 + " (" + Math.round((rStats.tier1 / rTotal) * 100) + "%)"]),
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t2" }), "Tier-2 SQLite Cache: " + rStats.tier2 + " (" + Math.round((rStats.tier2 / rTotal) * 100) + "%)"]),
-            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t3" }), "Tier-3 Offline: " + rStats.tier3 + " (" + Math.round((rStats.tier3 / rTotal) * 100) + "%)"])
-          ]),
-          el("p", { className: "card-subtitle", textContent: rStats.note })
-        ]);
-
-        var auditHeader = el("div", { className: "card card-pad section-gap" }, [
-          el("div", { className: "div-item-top" }, [
-            el("div", {}, [
-              el("div", { className: "filter-row", style: "margin-bottom:4px" }, [
-                el("h3", { className: "card-title", textContent: "AUDIT CHAIN: " + (d.auditValid ? "INTACT" : "FAILED") }),
-                el("span", { className: d.auditValid ? "pill pill-success" : "pill pill-danger", textContent: d.auditTotalCount + " entries verified" })
-              ]),
-              el("p", { className: "card-subtitle", textContent: "SHA-256 hash-chained append-only audit.jsonl ledger." })
-            ]),
-            el("button", { type: "button", className: "btn", onClick: handleVerifyAudit }, ["Verify Audit"])
-          ])
-        ]);
-
-        var events = d.auditEntries.filter(function (ev) {
-          var q = state.auditSearch.trim().toLowerCase();
-          var mQ = !q || ev.event.toLowerCase().indexOf(q) !== -1 || ev.actor.toLowerCase().indexOf(q) !== -1;
-          var mF = state.auditFilter === "ALL" || ev.event.toLowerCase().indexOf(state.auditFilter) !== -1;
-          return mQ && mF;
+        var r = state.report;
+        var skipped = Array.isArray(r.skipped_files) ? r.skipped_files : [];
+        var secrets = Array.isArray(r.secrets_masked) ? r.secrets_masked : [];
+        var injections = Array.isArray(r.injections) ? r.injections : [];
+        var verIssues = [];
+        (Array.isArray(r.clusters) ? r.clusters : []).forEach(function (cr) {
+          var cid = (cr.cluster && cr.cluster.cluster_id) || "CLUSTER";
+          var iss = (cr.verification && Array.isArray(cr.verification.issues)) ? cr.verification.issues : [];
+          iss.forEach(function (i) { verIssues.push({ cluster_id: cid, issue: i }); });
         });
 
-        var tbody = el("tbody");
-        for (var i = 0; i < events.length; i++) {
-          (function (ev) {
-            var expanded = state.expandedAuditSeq === ev.seq;
-            tbody.appendChild(el("tr", {
-              className: "clickable-row",
-              onClick: function () { state.expandedAuditSeq = expanded ? null : ev.seq; renderAudit(); }
-            }, [
-              el("td", { className: "mono", textContent: String(ev.seq) }),
-              el("td", { className: "mono", textContent: ev.ts }),
-              el("td", { className: "mono", textContent: ev.event }),
-              el("td", { className: "mono", textContent: ev.actor }),
-              el("td", { className: "mono", textContent: String(ev.entry_hash).slice(0, 12) + "…" })
-            ]));
-            if (expanded) {
-              tbody.appendChild(el("tr", {}, [
-                el("td", { colspan: "5" }, [
-                  el("div", { className: "audit-detail-box", textContent: JSON.stringify(ev, null, 2) })
-                ])
-              ]));
-            }
-          })(events[i]);
-        }
-
-        var logCard = el("div", { className: "card" }, [
-          el("div", { className: "card-header" }, [
-            el("input", {
-              type: "search",
-              className: "control-input",
-              placeholder: "Filter event or actor…",
-              value: state.auditSearch,
-              "aria-label": "Search audit entries",
-              onInput: function (e) { state.auditSearch = e.target.value; renderAudit(); }
-            }),
-            el("div", { className: "filter-row" }, [
-              { id: "ALL", label: "All" },
-              { id: "scan", label: "scan" },
-              { id: "secret", label: "security" },
-              { id: "llm", label: "llm" },
-              { id: "verifier", label: "verifier" },
-              { id: "draft", label: "approve" }
-            ].map(function (fl) {
-              return el("button", {
-                type: "button",
-                className: "filter-pill" + (state.auditFilter === fl.id ? " active" : ""),
-                onClick: function () { state.auditFilter = fl.id; renderAudit(); }
-              }, [fl.label]);
-            }))
+        panel.replaceChildren(
+          el("div", { className: "card card-pad section-gap" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Skipped Files (" + skipped.length + ")" }),
+            skipped.length ? el("div", { className: "item-list" }, skipped.map(function (s) {
+              return el("div", { className: "item-card mono", style: "font-size:12px", textContent: formatValue(s) });
+            })) : el("div", { className: "empty-state", textContent: "0 files skipped by ingress limits." })
           ]),
-          el("div", { className: "table-wrap", style: "border:none;border-radius:0" }, [
-            el("table", {}, [
-              el("thead", {}, [el("tr", {}, ["Seq", "Timestamp", "Event", "Actor", "Entry Hash"].map(function (h) { return el("th", { textContent: h }); }))]),
-              tbody
-            ])
+          el("div", { className: "card card-pad section-gap" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Secrets Masked (" + secrets.length + ")" }),
+            secrets.length ? el("div", { className: "table-wrap" }, [
+              el("table", {}, [
+                el("thead", {}, [el("tr", {}, ["Rule / Type", "File", "Line", "Placeholder", "Details"].map(function (h) { return el("th", { textContent: h }); }))]),
+                el("tbody", {}, secrets.map(function (s) {
+                  return el("tr", {}, [
+                    el("td", { className: "mono", textContent: String(pick(s, ["rule", "kind", "secret_type", "pattern", "label"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(s, ["file_path", "file"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(s, ["lineno", "line"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(s, ["placeholder", "redacted", "masked"], "—")) }),
+                    el("td", { className: "mono", style: "font-size:12px", textContent: extraFieldsText(s, ["rule", "kind", "secret_type", "pattern", "label", "file_path", "file", "lineno", "line", "placeholder", "redacted", "masked"]) || "—" })
+                  ]);
+                }))
+              ])
+            ]) : el("div", { className: "empty-state", textContent: "0 secrets detected." })
+          ]),
+          el("div", { className: "card card-pad section-gap" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Prompt Injection Alerts (" + injections.length + ")" }),
+            injections.length ? el("div", { className: "item-list" }, injections.map(function (inj) {
+              return el("div", { className: "item-card" }, [
+                el("div", { className: "row-between" }, [
+                  el("strong", { className: "mono", textContent: String(pick(inj, ["file_path", "file"], "—")) + ":" + String(pick(inj, ["lineno", "line"], "—")) }),
+                  el("span", { className: riskPillClass(pick(inj, ["severity"], "HIGH")), textContent: String(pick(inj, ["severity", "rule", "kind"], "ALERT")) })
+                ]),
+                el("div", { className: "mono", style: "font-size:12px", textContent: String(pick(inj, ["snippet", "excerpt", "text", "message", "pattern"], formatValue(inj))) })
+              ]);
+            })) : el("div", { className: "empty-state", textContent: "0 prompt-injection alerts detected." })
+          ]),
+          el("div", { className: "card card-pad" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Verifier Issues Across Clusters (" + verIssues.length + ")" }),
+            verIssues.length ? el("div", { className: "item-list" }, verIssues.map(function (v) {
+              return el("div", { className: "item-card" }, [
+                el("strong", { className: "mono", textContent: v.cluster_id + " · " + (v.issue.code || "ISSUE") + " " + (v.issue.target || "") }),
+                el("span", { textContent: String(v.issue.message || formatValue(v.issue)) })
+              ]);
+            })) : el("div", { className: "empty-state", textContent: "0 verifier issues reported." })
+          ])
+        );
+      }
+
+      /* TAB 5: DEAD CODE & DOCTRUTH */
+      function renderDeadCode() {
+        var panel = document.getElementById("panel-deadcode");
+        if (!state.report) {
+          panel.replaceChildren(renderIdleCard("No Dead Code or DocTruth Data Yet", "Run a scan to inspect unused code candidates, dynamic dispatch caveats, and documentation references.", true));
+          return;
+        }
+        var dc = Array.isArray(state.report.dead_code) ? state.report.dead_code : [];
+        var caveats = Array.isArray(state.report.dynamic_caveats) ? state.report.dynamic_caveats : [];
+        var docs = Array.isArray(state.report.doc_refs) ? state.report.doc_refs : [];
+
+        panel.replaceChildren(
+          el("div", { className: "card card-pad section-gap" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Dead Code Items (" + dc.length + ")" }),
+            dc.length ? el("div", { className: "table-wrap" }, [
+              el("table", {}, [
+                el("thead", {}, [el("tr", {}, ["Symbol", "Kind", "File", "Line", "Reason"].map(function (h) { return el("th", { textContent: h }); }))]),
+                el("tbody", {}, dc.map(function (item) {
+                  return el("tr", {}, [
+                    el("td", { className: "mono", textContent: String(pick(item, ["name", "symbol"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(item, ["kind", "type"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(item, ["file_path", "file"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(item, ["lineno", "line"], "—")) }),
+                    el("td", { textContent: String(pick(item, ["reason", "message"], "—")) })
+                  ]);
+                }))
+              ])
+            ]) : el("div", { className: "empty-state", textContent: "0 dead code items detected." })
+          ]),
+          el("div", { className: "card card-pad section-gap" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Dynamic Caveats (" + caveats.length + ")" }),
+            caveats.length ? el("div", { className: "item-list" }, caveats.map(function (cv) {
+              return el("div", { className: "item-card mono", style: "font-size:12px", textContent: formatValue(cv) });
+            })) : el("div", { className: "empty-state", textContent: "0 dynamic caveats flagged." })
+          ]),
+          el("div", { className: "card card-pad" }, [
+            el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "DocTruth References (" + docs.length + ")" }),
+            docs.length ? el("div", { className: "table-wrap" }, [
+              el("table", {}, [
+                el("thead", {}, [el("tr", {}, ["File", "Line", "Symbol", "Context"].map(function (h) { return el("th", { textContent: h }); }))]),
+                el("tbody", {}, docs.map(function (item) {
+                  return el("tr", {}, [
+                    el("td", { className: "mono", textContent: String(pick(item, ["file_path", "file", "doc_file"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(item, ["lineno", "line"], "—")) }),
+                    el("td", { className: "mono", textContent: String(pick(item, ["symbol", "target", "referenced_name"], "—")) }),
+                    el("td", { textContent: String(pick(item, ["context", "snippet", "text"], formatValue(item))) })
+                  ]);
+                }))
+              ])
+            ]) : el("div", { className: "empty-state", textContent: "0 DocTruth references found." })
+          ])
+        );
+      }
+
+      /* TAB 6: AUDIT TRAIL & ROUTER */
+      function renderAudit() {
+        var panel = document.getElementById("panel-audit");
+        var a = state.auditResult || (state.report && state.report.audit_chain);
+        var auditCard = el("div", { className: "card card-pad section-gap" }, [
+          el("div", { className: "row-between" }, [
+            el("div", {}, [
+              el("div", { className: "chip-row", style: "margin-bottom:4px" }, [
+                el("h3", { className: "card-title", textContent: a ? ("Audit Chain: " + (a.valid ? "INTACT" : "INVALID")) : "Audit Chain: Not Checked Yet" }),
+                a ? el("span", { className: a.valid ? "pill pill-success" : "pill pill-danger", textContent: (a.entries || 0) + " entries" }) : null
+              ]),
+              el("p", { className: "card-subtitle", textContent: a && a.error ? ("Error: " + a.error) : "Click Verify Audit to check the SHA-256 hash chain for the selected repository." })
+            ]),
+            el("button", { type: "button", className: "btn", disabled: !isLiveBackend || state.verifying, click: handleVerifyAudit }, ["Verify Audit"])
           ])
         ]);
 
-        panel.replaceChildren(routerCard, auditHeader, logCard);
+        if (!state.report) {
+          panel.replaceChildren(auditCard, renderIdleCard("No Router Telemetry Yet", "Run a scan to view real Tier-1 / Tier-2 / Tier-3 router counts, circuit breaker state, and run metadata.", true));
+          return;
+        }
+
+        var r = state.report;
+        var ts = r.tier_stats || {};
+        var t1 = Number(ts.tier1_live) || 0;
+        var t2 = Number(ts.tier2_cache) || 0;
+        var t3 = Number(ts.tier3_fallback) || 0;
+        var total = Math.max(1, t1 + t2 + t3);
+
+        var routerCard = el("div", { className: "card card-pad section-gap" }, [
+          el("h3", { className: "card-title", textContent: "Router Telemetry" }),
+          el("p", { className: "card-subtitle", textContent: "Mode: " + r.mode + " · Circuit Breaker: " + r.circuit_state }),
+          el("div", { className: "segmented-bar" }, [
+            t1 > 0 ? el("div", { className: "seg-t1", style: "width:" + ((t1 / total) * 100) + "%" }) : null,
+            t2 > 0 ? el("div", { className: "seg-t2", style: "width:" + ((t2 / total) * 100) + "%" }) : null,
+            t3 > 0 ? el("div", { className: "seg-t3", style: "width:" + ((t3 / total) * 100) + "%" }) : null
+          ]),
+          el("div", { className: "legend-row" }, [
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t1" }), "Tier-1 Live: " + t1]),
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t2" }), "Tier-2 Cache: " + t2]),
+            el("span", { className: "legend-item" }, [el("span", { className: "legend-swatch seg-t3" }), "Tier-3 Offline: " + t3])
+          ])
+        ]);
+
+        var metaCard = el("div", { className: "card card-pad" }, [
+          el("h3", { className: "card-title", style: "margin-bottom:10px", textContent: "Run Metadata" }),
+          el("div", { className: "kv-grid" }, [
+            { k: "Run ID", v: r.run_id || state.runId || "—" },
+            { k: "Repository", v: r.repo_name || "—" },
+            { k: "Mode", v: r.mode || "—" },
+            { k: "Circuit State", v: r.circuit_state || "—" },
+            { k: "Files Scanned", v: String(r.files_scanned) },
+            { k: "Approved", v: state.approved ? "Yes" : "Pending" }
+          ].map(function (item) {
+            return el("div", { className: "kv-item" }, [
+              el("div", { className: "kv-key", textContent: item.k }),
+              el("div", { className: "kv-val", textContent: item.v })
+            ]);
+          }))
+        ]);
+
+        panel.replaceChildren(auditCard, routerCard, metaCard);
       }
 
       function renderActivePanel() {
-        updateHeaderChrome();
+        updateChrome();
         if (state.activeTab === "overview") renderOverview();
         else if (state.activeTab === "clusters") renderClusters();
         else if (state.activeTab === "files") renderFiles();
@@ -2643,180 +1821,160 @@
         else if (state.activeTab === "audit") renderAudit();
       }
 
-      /* =====================================================================
-       * ACTIONS (Dual-Mode: FastAPI Live API vs Standalone Demo Preview)
-       * ===================================================================== */
-      function mapBackendReport(payload) {
-        var r = payload.report || {};
-        var repoName = String(state.repoKey).replace(/^\.\//, "");
-        var base = cloneData(DATASETS[state.repoKey] || DATASETS["./sample_repo"]);
-        base.repoName = r.repo_name || repoName;
-        base.runId = payload.run_id || r.run_id || base.runId;
-        base.approved = Boolean(payload.approved);
-        if (r.circuit_state) base.circuit = String(r.circuit_state);
-        if (typeof r.files_scanned === "number") base.filesScanned = r.files_scanned;
-        if (typeof r.files_skipped === "number") base.filesSkipped = r.files_skipped;
-        if (typeof r.audit_entries === "number") base.auditTotalCount = r.audit_entries;
-        if (r.router_counts) {
-          var rc = r.router_counts;
-          base.router[state.mode === "live" ? "live" : "mock"] = {
-            tier1: Number(rc.tier1 || rc.Tier1 || 0),
-            tier2: Number(rc.tier2 || rc.Tier2Cache || 0),
-            tier3: Number(rc.tier3 || rc.Tier3Offline || 0),
-            model: state.mode === "live" ? "live-api" : "offline-deterministic",
-            note: "Live telemetry reported by CopyTwin FastAPI backend."
-          };
-          state.routerView = state.mode === "live" ? "live" : "mock";
-        }
-        return base;
+      /* Reset stale scan state when repo/mode changes */
+      function resetResults(reason) {
+        state.runId = null;
+        state.report = null;
+        state.approved = false;
+        state.written = [];
+        state.suggestionsDir = "";
+        state.auditResult = null;
+        state.selectedClusterIdx = 0;
+        state.selectedArtifact = "";
+        state.statusText = "";
+        state.errorText = "";
+        renderPrimaryTabs();
+        renderActivePanel();
+        if (reason) toast(reason, "warning");
       }
 
+      function formatApiError(res, body) {
+        var detail = (body && (body.detail || body.error)) ? String(body.detail || body.error) : ("HTTP " + res.status);
+        if (res.status === 403) {
+          detail += " — If the server restarted, refresh the page to get a new CSRF token.";
+        }
+        return detail;
+      }
+
+      /* API Actions */
       function handleRunScan() {
-        var btn = document.getElementById("btn-scan");
-        if (!isLiveBackend) {
-          state.data = cloneData(DATASETS[state.repoKey] || DATASETS["./sample_repo"]);
-          state.data.mode = state.mode;
-          state.data.approved = false;
-          state.selectedClusterId = state.data.clusters[0] ? state.data.clusters[0].cluster_id : "";
-          state.bannerDismissed = false;
-          state.bannerText = "Preview scan completed for " + state.data.repoName + " (" + state.data.clusters.length + " cluster(s)). Click Approve Drafts to finalize export.";
-          renderPrimaryTabs();
-          renderActivePanel();
-          toast("Scan complete (" + state.data.repoName + ").", "success");
+        if (!isLiveBackend) return;
+        var repoPath = currentRepoPath();
+        if (!repoPath) {
+          state.errorText = "Please enter a valid repository path.";
+          updateChrome();
           return;
         }
+        state.scanning = true;
+        state.errorText = "";
+        state.statusText = "";
+        updateChrome();
 
-        btn.disabled = true;
         fetch("/api/scan", {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-CopyTwin-Token": csrfToken },
-          body: JSON.stringify({ repo_path: state.repoKey, mode: state.mode })
+          body: JSON.stringify({ repo_path: repoPath, mode: state.mode })
         })
           .then(function (res) {
-            return res.json().then(function (body) {
-              if (!res.ok) throw new Error(body.detail || ("HTTP " + res.status));
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (!res.ok) throw new Error(formatApiError(res, body));
               return body;
             });
           })
           .then(function (payload) {
-            state.data = mapBackendReport(payload);
-            state.selectedClusterId = state.data.clusters[0] ? state.data.clusters[0].cluster_id : "";
-            state.bannerDismissed = false;
-            state.bannerText = "Scan complete (run_id: " + state.data.runId + "). Click Approve Drafts to write suggestions/.";
+            state.runId = payload.run_id || (payload.report && payload.report.run_id) || null;
+            state.report = payload.report || null;
+            state.approved = Boolean(payload.approved);
+            state.written = [];
+            state.auditResult = (state.report && state.report.audit_chain) ? state.report.audit_chain : null;
+            state.selectedClusterIdx = 0;
+            state.selectedArtifact = "";
+            state.statusText = "Scan completed (run_id: " + state.runId + "). Review results and click Approve Drafts to write suggestions/.";
+            toast("Scan completed (" + (state.report ? state.report.repo_name : repoPath) + ").", "success");
+          })
+          .catch(function (err) {
+            state.errorText = "Scan failed: " + err.message;
+            toast("Scan failed.", "danger");
+          })
+          .finally(function () {
+            state.scanning = false;
             renderPrimaryTabs();
             renderActivePanel();
-            toast("Live scan succeeded (" + state.data.runId + ").", "success");
-          })
-          .catch(function (err) {
-            toast("Scan failed: " + err.message, "danger");
-          })
-          .finally(function () { btn.disabled = false; });
-      }
-
-      function handleApproveDrafts() {
-        var btn = document.getElementById("btn-approve");
-        if (!isLiveBackend) {
-          state.data.approved = true;
-          state.bannerDismissed = false;
-          state.bannerText = "Drafts written to suggestions/: suggested_helper.py.txt, suggested_tests.py.txt, copytwin_report.html";
-          renderActivePanel();
-          toast("Drafts approved (Preview Mode). Ready to copy or download.", "success");
-          return;
-        }
-
-        btn.disabled = true;
-        fetch("/api/approve", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-CopyTwin-Token": csrfToken },
-          body: JSON.stringify({ run_id: state.data.runId })
-        })
-          .then(function (res) {
-            return res.json().then(function (body) {
-              if (!res.ok) throw new Error(body.detail || ("HTTP " + res.status));
-              return body;
-            });
-          })
-          .then(function (payload) {
-            state.data.approved = true;
-            var written = Array.isArray(payload.written) ? payload.written.join(", ") : "suggested_helper.py.txt, suggested_tests.py.txt, copytwin_report.html";
-            state.bannerDismissed = false;
-            state.bannerText = "Drafts written to suggestions/: " + written;
-            renderActivePanel();
-            toast("Approved! Use Suggestions & Files to download outputs.", "success");
-          })
-          .catch(function (err) {
-            toast("Approve failed: " + err.message, "danger");
-          })
-          .finally(function () { btn.disabled = false; });
-      }
-
-      function handleVerifyAudit() {
-        if (!isLiveBackend) {
-          state.data.auditValid = true;
-          renderPrimaryTabs();
-          renderActivePanel();
-          toast("Audit chain intact (" + state.data.auditTotalCount + " entries verified).", "success");
-          return;
-        }
-
-        fetch("/api/audit/verify?repo_path=" + encodeURIComponent(state.repoKey))
-          .then(function (res) { return res.json(); })
-          .then(function (body) {
-            state.data.auditValid = Boolean(body.valid);
-            if (typeof body.entries === "number") state.data.auditTotalCount = body.entries;
-            renderPrimaryTabs();
-            renderActivePanel();
-            toast(body.valid ? "Audit chain intact (" + body.entries + " entries)." : "Audit error: " + (body.error || "invalid"), body.valid ? "success" : "danger");
-          })
-          .catch(function (err) {
-            toast("Verify failed: " + err.message, "danger");
           });
       }
 
-      function handleOpenLiveReport() {
-        var repoName = String(state.repoKey).replace(/^\.\//, "");
-        if (isLiveBackend) {
-          window.open("/api/outputs/" + encodeURIComponent(repoName) + "/report", "_blank", "noopener");
-          return;
-        }
-        state.selectedFile = "suggestions/copytwin_report.html";
-        state.htmlViewMode = "summary";
-        setTab("files");
-        toast("Opened safe outline preview (connect FastAPI for live HTML report).", "warning");
+      function handleApproveDrafts() {
+        if (!isLiveBackend || !state.runId || state.approved) return;
+        state.approving = true;
+        state.errorText = "";
+        updateChrome();
+
+        fetch("/api/approve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CopyTwin-Token": csrfToken },
+          body: JSON.stringify({ run_id: state.runId })
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (!res.ok) throw new Error(formatApiError(res, body));
+              return body;
+            });
+          })
+          .then(function (payload) {
+            state.approved = true;
+            state.written = Array.isArray(payload.written) ? payload.written : [];
+            state.suggestionsDir = String(payload.suggestions_dir || "");
+            state.statusText = "Drafts approved and written" + (state.written.length ? ": " + state.written.join(", ") : " to suggestions/.");
+            toast("Drafts approved.", "success");
+          })
+          .catch(function (err) {
+            state.errorText = "Approve failed: " + err.message;
+            toast("Approve failed.", "danger");
+          })
+          .finally(function () {
+            state.approving = false;
+            renderPrimaryTabs();
+            renderActivePanel();
+          });
       }
 
-      function handleDownloadBundle() {
-        var repoName = String(state.repoKey).replace(/^\.\//, "");
-        if (isLiveBackend) {
-          window.open("/api/outputs/" + encodeURIComponent(repoName) + "/download", "_blank", "noopener");
-          toast("Downloading " + repoName + "_copytwin_outputs.zip…", "success");
-          return;
-        }
-        var md = [
-          "# CopyTwin Bundle — " + repoName,
-          "",
-          "Mode: " + state.mode + " | Circuit: " + state.data.circuit,
-          "Twin Clusters: " + state.data.clusters.length + " | Secrets Masked: " + state.data.secrets.length + " | Injection Alerts: " + state.data.injections.length,
-          "",
-          "## suggested_helper.py.txt",
-          "```python",
-          getFileContent("suggestions/suggested_helper.py.txt"),
-          "```",
-          "",
-          "## suggested_tests.py.txt",
-          "```python",
-          getFileContent("suggestions/suggested_tests.py.txt"),
-          "```",
-          "",
-          "## audit.jsonl (sample)",
-          getFileContent("audit.jsonl")
-        ].join("\n");
-        downloadBlob(repoName + "_copytwin_bundle.md", md, "text/markdown;charset=utf-8");
+      function handleVerifyAudit() {
+        if (!isLiveBackend) return;
+        var repoPath = currentRepoPath();
+        if (!repoPath) return;
+        state.verifying = true;
+        state.errorText = "";
+        updateChrome();
+
+        fetch("/api/audit/verify?repo_path=" + encodeURIComponent(repoPath))
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (!res.ok) throw new Error(formatApiError(res, body));
+              return body;
+            });
+          })
+          .then(function (body) {
+            state.auditResult = {
+              valid: Boolean(body.valid),
+              entries: typeof body.entries === "number" ? body.entries : 0,
+              error: body.error || null
+            };
+            toast(body.valid ? "Audit chain intact (" + body.entries + " entries)." : "Audit chain invalid.", body.valid ? "success" : "danger");
+          })
+          .catch(function (err) {
+            state.errorText = "Audit verify failed: " + err.message;
+            toast("Audit verify failed.", "danger");
+          })
+          .finally(function () {
+            state.verifying = false;
+            renderPrimaryTabs();
+            renderActivePanel();
+          });
       }
 
-      /* =====================================================================
-       * BOOTSTRAP
-       * ===================================================================== */
+      function handleOpenReport() {
+        if (!canAccessDemoOutputs()) return;
+        var repoName = encodeURIComponent(state.report.repo_name);
+        window.open("/api/outputs/" + repoName + "/report", "_blank", "noopener,noreferrer");
+      }
+
+      function handleDownloadZip() {
+        if (!canAccessDemoOutputs()) return;
+        var repoName = encodeURIComponent(state.report.repo_name);
+        window.open("/api/outputs/" + repoName + "/download", "_blank", "noopener,noreferrer");
+      }
+
+      /* Bootstrap */
       initTheme();
 
       document.getElementById("btn-theme").addEventListener("click", function () {
@@ -2825,35 +1983,37 @@
       });
 
       document.getElementById("repo-select").addEventListener("change", function (e) {
-        state.repoKey = e.target.value;
-        if (!isLiveBackend) {
-          state.data = cloneData(DATASETS[state.repoKey] || DATASETS["./sample_repo"]);
-          state.selectedClusterId = state.data.clusters[0] ? state.data.clusters[0].cluster_id : "";
-          state.selectedFile = "suggestions/suggested_helper.py.txt";
-          state.bannerText = "Loaded preview dataset for " + state.data.repoName + ".";
-          state.bannerDismissed = false;
-        }
-        renderPrimaryTabs();
-        renderActivePanel();
+        state.repoSelect = e.target.value;
+        var customInput = document.getElementById("custom-repo-input");
+        customInput.classList.toggle("hidden", state.repoSelect !== "__custom__");
+        resetResults(state.report ? "Selection changed — click Run Scan to analyze" : "");
+      });
+
+      document.getElementById("custom-repo-input").addEventListener("input", function (e) {
+        state.customRepoPath = e.target.value;
+        if (state.report) resetResults("Selection changed — click Run Scan to analyze");
       });
 
       document.getElementById("mode-select").addEventListener("change", function (e) {
         state.mode = e.target.value;
-        if (state.mode === "live") state.routerView = "live";
-        else if (state.mode === "mock") state.routerView = "mock";
-        updateHeaderChrome();
-        renderActivePanel();
+        resetResults(state.report ? "Mode changed — click Run Scan to analyze" : "");
       });
 
       document.getElementById("btn-scan").addEventListener("click", handleRunScan);
       document.getElementById("btn-approve").addEventListener("click", handleApproveDrafts);
       document.getElementById("btn-verify").addEventListener("click", handleVerifyAudit);
-      document.getElementById("btn-dismiss-banner").addEventListener("click", function () {
-        state.bannerDismissed = true;
-        updateHeaderChrome();
+
+      document.getElementById("btn-dismiss-error").addEventListener("click", function () {
+        state.errorText = "";
+        updateChrome();
       });
 
-      attachTabKeyboard(document.getElementById("primary-tablist"), function (btn) { btn.click(); });
+      document.getElementById("btn-dismiss-status").addEventListener("click", function () {
+        state.statusText = "";
+        updateChrome();
+      });
+
+      attachTabKeyboard(document.getElementById("primary-tablist"));
       renderPrimaryTabs();
       renderActivePanel();
     })();
