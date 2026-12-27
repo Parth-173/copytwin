@@ -46,7 +46,7 @@ _PENDING_RUNS: dict[str, PendingRun] = {}
 
 class ScanRequest(BaseModel):
     repo_path: str = Field(default="./sample_repo", max_length=512)
-    mode: str = Field(default="mock", pattern="^(auto|live|mock)$")
+    mode: str = Field(default="auto", pattern="^(auto|live|mock)$")
 
 
 class ApproveRequest(BaseModel):

@@ -125,31 +125,14 @@ class LLMRouter:
         """Return (validated_payload, tier_used). Never crashes on live failures."""
         prompt_sha = hashlib.sha256(f"{system_prompt}\n{user_prompt}".encode("utf-8")).hexdigest()
 
-        # Tier 2 first: repeated identical runs consume 0 API tokens.
-        cached = self.storage.get_cached_response(repo_id, file_hash, prompt_sha, stage)
-        if cached is not None:
-            cached_payload, orig_tier = cached
-            try:
-                validated = validate_schema(stage, cached_payload)
-                self.tier_stats["tier2_cache"] += 1
-                self.audit.log(
-                    "llm_cache_hit",
-                    "llm_router",
-                    {"stage": stage, "prompt_sha256": prompt_sha[:12], "orig_tier": orig_tier},
-                )
-                return validated, "tier2_cache"
-            except PolicyViolationError:
-                self.audit.log("llm_cache_schema_invalid", "llm_router", {"stage": stage})
-
         # Mock mode bypasses Tier 1 completely (100% offline).
         if self.cfg.mode == "mock":
             result = run_offline_reasoning(stage, offline_context)
             validated = validate_schema(stage, result)
-            self.storage.set_cached_response(repo_id, file_hash, prompt_sha, stage, validated, "tier3_fallback")
             self.tier_stats["tier3_fallback"] += 1
             return validated, "tier3_fallback"
 
-        # Auto / Live mode: consult circuit breaker before Tier 1.
+        # Tier 1 first (AI-First): always try live Gemini when circuit allows.
         if self.circuit.allow_request():
             try:
                 raw_resp = self.live_client.generate_json(system_prompt, user_prompt, stage=stage)
@@ -173,9 +156,25 @@ class LLMRouter:
                 {"stage": stage, "circuit_state": self.circuit.state},
             )
 
+        # Tier 2 fallback: use previously cached AI response only if Tier 1 is unavailable.
+        cached = self.storage.get_cached_response(repo_id, file_hash, prompt_sha, stage)
+        if cached is not None:
+            cached_payload, orig_tier = cached
+            if orig_tier == "tier1_live":
+                try:
+                    validated = validate_schema(stage, cached_payload)
+                    self.tier_stats["tier2_cache"] += 1
+                    self.audit.log(
+                        "llm_cache_hit",
+                        "llm_router",
+                        {"stage": stage, "prompt_sha256": prompt_sha[:12], "orig_tier": orig_tier},
+                    )
+                    return validated, "tier2_cache"
+                except PolicyViolationError:
+                    self.audit.log("llm_cache_schema_invalid", "llm_router", {"stage": stage})
+
         # Tier 3 deterministic fallback guarantees zero-crash completion.
         result = run_offline_reasoning(stage, offline_context)
         validated = validate_schema(stage, result)
-        self.storage.set_cached_response(repo_id, file_hash, prompt_sha, stage, validated, "tier3_fallback")
         self.tier_stats["tier3_fallback"] += 1
         return validated, "tier3_fallback"

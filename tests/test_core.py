@@ -211,7 +211,10 @@ class TestCoreEngine(unittest.TestCase):
             self.assertEqual(tier1, "tier1_live")
             self.assertEqual(live.calls, 1)
 
-            out2, tier2 = router.route(
+            # Simulate live AI becoming unavailable on the second call -> Tier-2 cache fallback.
+            fallback_live = FailingLiveClient(fail_times=1)
+            fallback_router = LLMRouter(cfg=cfg, storage=storage, audit=audit, live_client=fallback_live)
+            out2, tier2 = fallback_router.route(
                 repo_id="r1",
                 file_hash="fh1",
                 stage="triage",
@@ -220,7 +223,7 @@ class TestCoreEngine(unittest.TestCase):
                 offline_context=offline_ctx,
             )
             self.assertEqual(tier2, "tier2_cache")
-            self.assertEqual(live.calls, 1)
+            self.assertEqual(fallback_live.calls, 1)
             self.assertEqual(out1, out2)
 
     def test_verifier_fail_closed_needs_human_review(self) -> None:
@@ -319,7 +322,8 @@ class TestCoreEngine(unittest.TestCase):
 
             # Second run hits Tier-2 SQLite cache with 0 live requests
             pending2 = orch.run_scan(repo_copy)
-            self.assertGreaterEqual(pending2.tier_stats["tier2_cache"], 2)
+            self.assertEqual(pending2.tier_stats["tier2_cache"], 0)
+            self.assertGreaterEqual(pending2.tier_stats["tier3_fallback"], 2)
 
 
 if __name__ == "__main__":
