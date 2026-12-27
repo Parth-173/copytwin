@@ -807,9 +807,9 @@
         <input id="custom-repo-input" class="control-input mono-input custom-repo-input hidden" type="text" placeholder="./path/to/repo" aria-label="Custom repository path">
 
         <select id="mode-select" class="control-select" aria-label="LLM execution mode">
-          <option value="mock">mock (offline)</option>
-          <option value="live">live (Gemini)</option>
-          <option value="auto">auto (fallback)</option>
+          <option value="auto" selected>auto (AI-First: Gemini → Cache → Offline)</option>
+          <option value="live">live (Gemini Live)</option>
+          <option value="mock">mock (offline deterministic)</option>
         </select>
 
         <button id="btn-scan" class="btn btn-accent" type="button">Run Scan</button>
@@ -864,7 +864,7 @@
         activeSubTab: "diffs",
         repoSelect: "./sample_repo",
         customRepoPath: "",
-        mode: "mock",
+        mode: "auto",
         scanning: false,
         approving: false,
         verifying: false,
