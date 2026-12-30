@@ -52,7 +52,7 @@ Repeated runs hit the local SQLite cache (`.copytwin_cache.db`) for 0 API tokens
 ## Optional Local FastAPI Layer
 
 ```bash
-pip install -r requirements-optional.txt
+pip install -r requirements.txt
 python api.py
 ```
 
